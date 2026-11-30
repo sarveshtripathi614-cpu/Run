@@ -1,0 +1,2506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Run — Math, Figure Sequence &amp; Latin Squares · By Sarvesh Tripathi</title>
+<meta name="author" content="Sarvesh Tripathi">
+<meta name="theme-color" content="#f8fafc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Run">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%236b82e4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800' font-size='280'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%236b82e4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800' font-size='280'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); background: #f8fafc; }
+  body {
+    margin: 0; padding: 0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(255, 255, 255, .88); backdrop-filter: blur(12px); }
+  img { max-width: 100%; }
+  [hidden]:not([hidden=until-found i]) { display: none !important; }
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .font-mono { font-variant-numeric: tabular-nums; }
+
+  /* Elite Daylight Backdrop: subtle architectural dot-grid + soft atmospheric washes */
+  #app {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(ellipse 68% 48% at 10% -4%, rgba(99, 102, 241, .11), transparent 65%),
+      radial-gradient(ellipse 58% 44% at 92% 4%, rgba(245, 158, 11, .09), transparent 62%),
+      radial-gradient(ellipse 52% 42% at 50% 100%, rgba(16, 185, 129, .07), transparent 65%),
+      radial-gradient(rgba(148, 163, 184, .28) 0.9px, transparent 0.9px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  }
+
+  /* Glassmorphic Header & Elevated Surfaces */
+  header {
+    background: rgba(255, 255, 255, .82) !important;
+    border-color: rgba(226, 232, 240, .85) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, .04), 0 4px 20px -6px rgba(15, 23, 42, .05);
+  }
+  .bg-white {
+    background-color: rgba(255, 255, 255, .92) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  section, #problem-card {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 36px -10px rgba(79, 70, 229, .08), 0 4px 12px -2px rgba(15, 23, 42, .03) !important;
+  }
+  #screen-start {
+    border-color: rgba(226, 232, 240, .95) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .98) 0%, rgba(248, 250, 252, .94) 100%) !important;
+  }
+  #problem-card {
+    border-color: rgba(203, 213, 225, .85) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%) !important;
+  }
+
+  /* Elite Royal Indigo Primary Buttons */
+  .bg-indigo-600, #btn-start-session, #btn-submit-answer, #btn-restart-sprint, #btn-lessons-start-sprint {
+    background: linear-gradient(135deg, #4338ca 0%, #4f46e5 55%, #6366f1 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px -6px rgba(79, 70, 229, .45), inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+    transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
+  }
+  .bg-indigo-600:hover, #btn-start-session:hover, #btn-submit-answer:hover, #btn-restart-sprint:hover, #btn-lessons-start-sprint:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 12px 26px -6px rgba(79, 70, 229, .52), inset 0 1px 0 rgba(255, 255, 255, .28) !important;
+  }
+  .bg-indigo-600:active, #btn-start-session:active, #btn-submit-answer:active {
+    transform: translateY(0);
+  }
+
+  /* Target Badge & Pacing Bar */
+  #target-badge {
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border-color: #f59e0b !important;
+    color: #78350f !important;
+    box-shadow: 0 2px 10px -2px rgba(245, 158, 11, .22) !important;
+  }
+  #pace-bar {
+    background: linear-gradient(90deg, #10b981 0%, #6366f1 65%, #f59e0b 100%) !important;
+    box-shadow: 0 0 10px rgba(99, 102, 241, .25);
+  }
+
+  /* Animations & Feedback */
+  @keyframes flashGreen { 0% { background-color: #dcfce7; border-color: #22c55e; } 100% { background-color: #ffffff; border-color: #cbd5e1; } }
+  @keyframes flashRed { 0% { background-color: #fee2e2; border-color: #ef4444; } 100% { background-color: #ffffff; border-color: #cbd5e1; } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .flash-ok { animation: flashGreen .65s ease-out; }
+  .flash-bad { animation: flashRed .65s ease-out, shake .35s ease-in-out; }
+  .shake { animation: shake .35s ease-in-out; }
+  @media (prefers-reduced-motion: reduce) { .flash-ok, .flash-bad, .shake { animation: none; } }
+
+  .fb-ok { background: #ecfdf5; border-color: #6ee7b7; color: #064e3b; }
+  .fb-bad { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+  .fb-ok .fb-steps { border-color: #a7f3d0; }
+  .fb-bad .fb-steps { border-color: #fecaca; }
+  .fb-steps { color: #1e293b; }
+  .step-n { flex: none; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: #ffffffcc; border: 1px solid currentColor; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+  .badge-lin { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+  .badge-quad { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+  .badge-seq { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+  .badge-lat { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+  .t-ok { color: #4f46e5; } .t-warn { color: #d97706; } .t-bad { color: #e11d48; }
+  .pace-good { color: #059669; } .pace-mid { color: #d97706; } .pace-low { color: #e11d48; }
+  .sb-good { background: #d1fae5; color: #065f46; } .sb-mid { background: #fef3c7; color: #92400e; } .sb-low { background: #fee2e2; color: #991b1b; }
+  .modes-locked { opacity: .5; pointer-events: none; }
+  .eq-box { display: flex; align-items: center; gap: .75rem; overflow-x: auto; white-space: nowrap; }
+
+  /* Latin Square Daylight Keycap Styling */
+  .lat-cell {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+    box-shadow: 0 2px 0 rgba(203, 213, 225, .65);
+  }
+  .lat-cell.lat-given { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+  .lat-cell.lat-empty { background: #ffffff; color: #94a3b8; }
+  .lat-cell.lat-cross { background: #eef2ff !important; border-color: #818cf8 !important; }
+  .lat-cell.lat-target {
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+    border-color: #d97706 !important;
+    color: #92400e !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, .22) !important;
+  }
+  .lat-cell.lat-hl { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+
+  #voice-select { background: #ffffff; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; padding: 3px 6px; max-width: 7.5rem; font-size: 12px; }
+  :focus-visible { outline: 3px solid #818cf8; outline-offset: 2px; }
+</style>
+<style id="figure-styles">
+  #figure-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  #option-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 640px) { #figure-row { grid-template-columns: repeat(6, 1fr); } #option-row { grid-template-columns: repeat(4, 1fr); } }
+  .fig { display: block; width: 100%; height: auto; max-height: 124px; margin: 0 auto; }
+  .fig-cell { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; position: relative; padding: 8px; }
+  .fig-cell .num { position: absolute; top: 4px; left: 7px; font: 700 10px/1 'JetBrains Mono', monospace; opacity: .55; }
+  .fig-cell.ask { border-style: dashed !important; font: 800 40px/1 Inter, sans-serif; }
+  .opt { position: relative; transition: transform .12s, border-color .12s; }
+  .opt:active { transform: scale(.97); }
+  .opt:hover { border-color: #8fa4f5 !important; }
+  .opt .letter { position: absolute; top: 6px; left: 10px; font: 700 12px/1 'JetBrains Mono', monospace; opacity: .6; }
+  .opt.opt-right { border-color: #86d9b0 !important; background: rgba(134,217,176,.18) !important; }
+  .opt.opt-wrong { border-color: #f2938c !important; background: rgba(242,147,140,.18) !important; }
+  .opt[disabled] { cursor: default; }
+
+  #lesson-figure-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #lesson-option-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 640px) {
+    #lesson-figure-row { grid-template-columns: repeat(6, 1fr); }
+    #lesson-option-row { grid-template-columns: repeat(4, 1fr); }
+  }
+  .lesson-tab, .lesson-cat-tab, .mode-pill { transition: all .15s ease; }
+  .lesson-tab[aria-selected="true"], .lesson-cat-tab[aria-selected="true"], .mode-pill[aria-pressed="true"] {
+    background: linear-gradient(135deg, #4338ca 0%, #4f46e5 55%, #6366f1 100%) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, .32), inset 0 1px 0 rgba(255, 255, 255, .2);
+  }
+  .el-card { transition: all .15s ease; cursor: pointer; text-align: left; }
+  .el-card:hover { border-color: #8fa4f5 !important; }
+  .el-card[aria-pressed="true"] {
+    border-color: #8fa4f5 !important;
+    background: rgba(140,160,255,.14) !important;
+    box-shadow: 0 0 0 2px rgba(143,164,245,.25);
+  }
+  .fig-dimmed .el-layer { opacity: .22; transition: opacity .2s ease; }
+  .fig-dimmed .el-layer.el-active { opacity: 1 !important; filter: drop-shadow(0 0 3px rgba(143,164,245,.55)); }
+  .el-layer { transition: opacity .2s ease; }
+  .fig-cell.solved-6 { border-color: #86d9b0 !important; background: rgba(134,217,176,.12) !important; }
+
+  /* Latin Square Grid */
+  .lat-grid { display: grid; gap: 5px; max-width: 340px; margin: 0 auto; }
+  .lat-cell {
+    aspect-ratio: 1 / 1;
+    border: 2px solid;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 1.2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color .12s, border-color .12s, transform .1s;
+  }
+  .lat-cell.lat-target { border-style: dashed; font-size: 1.35rem; }
+  .lat-btn {
+    border: 2px solid;
+    border-radius: 14px;
+    padding: 12px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: transform .1s, border-color .12s;
+  }
+  .lat-btn:active { transform: scale(.96); }
+  .lat-btn:hover { border-color: #8fa4f5 !important; }
+  .lat-btn.opt-right { border-color: #86d9b0 !important; background: rgba(134,217,176,.22) !important; }
+  .lat-btn.opt-wrong { border-color: #f2938c !important; background: rgba(242,147,140,.22) !important; }
+  .lat-btn[disabled] { cursor: default; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header class="bg-white border-b border-slate-200 sticky z-20 shadow-sm" style="top: env(safe-area-inset-top, 0px);">
+    <div class="max-w-4xl mx-auto gutter py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <button id="btn-logo-home" type="button" class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm cursor-pointer" title="Back to Home">∑◇</button>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">Run</h1>
+          <p class="text-xs text-slate-500 font-medium hidden sm:block">Math · Figure Sequence · Latin Squares</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div id="header-mode-switch" role="group" aria-label="Training Arena" class="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200 gap-1">
+          <button type="button" data-mode="math" aria-pressed="false" class="mode-pill px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 cursor-pointer">∑ Math</button>
+          <button type="button" data-mode="sequence" aria-pressed="false" class="mode-pill px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 cursor-pointer">◇ Seq</button>
+          <button type="button" data-mode="latin" aria-pressed="false" class="mode-pill px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 cursor-pointer">⊞ Latin</button>
+          <button type="button" data-mode="mixed" aria-pressed="true" class="mode-pill px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 cursor-pointer">⚡ Mixed</button>
+        </div>
+        <button id="btn-header-lessons" type="button" class="px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs sm:text-sm font-bold shadow-sm cursor-pointer hover:brightness-105">📘 Lessons</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto gutter py-6 sm:py-8">
+
+    <!-- START / DAILY DASHBOARD -->
+    <section id="screen-start" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-9 text-center max-w-3xl mx-auto w-full">
+      <div id="home-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-3 border border-indigo-100">
+        Combined Arena · 20 Questions (Math + Sequence + Latin)
+      </div>
+      <h2 id="home-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2.5">Unified Quantitative &amp; Logic Arena</h2>
+      <p id="mode-description" class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-5 leading-relaxed"></p>
+
+      <div class="inline-flex flex-wrap justify-center items-center p-1.5 rounded-2xl bg-slate-100 border border-slate-200 gap-1.5 mb-6">
+        <button type="button" data-mode="math" aria-pressed="false" class="mode-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">∑ Mental Math (40s)</button>
+        <button type="button" data-mode="sequence" aria-pressed="false" class="mode-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">◇ Figure Sequence (40s)</button>
+        <button type="button" data-mode="latin" aria-pressed="false" class="mode-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">⊞ Latin Squares (40s)</button>
+        <button type="button" data-mode="mixed" aria-pressed="true" class="mode-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">⚡ Combined Mixed</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto mb-6 text-center">
+        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Daily Streak</div>
+          <div id="home-streak" class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono mt-0.5">0 days</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Today Solved</div>
+          <div id="home-today-count" class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono mt-0.5">0 Qs</div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100" title="Fastest average of a full 20-question sprint in this mode with 80% or better accuracy">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Best Sprint Avg</div>
+          <div id="home-best-avg" class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono mt-0.5">--</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100/80 border border-slate-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Math · Seq · Lat</div>
+          <div id="home-mastery" class="text-xs sm:text-sm font-extrabold text-slate-900 font-mono mt-1.5">-- · -- · --</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-2xl mx-auto mb-7">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">∑ 4-Var &amp; Quadratics</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Sum+diff pairs, vertical cancel, clean ratios, overlap diffs, rotating triples, monic roots, Vieta &amp; discriminants.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-purple-600 mb-1">◇ Figure Sequences</div>
+          <p class="text-xs text-slate-600 leading-relaxed">4–5 element frames: quadrant matrices, dual-hand clocks, 2×2 grids, concentric rigs, and conveyor belts.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">⊞ Difficult Latin Squares</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Unique-solution 5×5 &amp; 6×6 logic grids requiring hidden singles, cross-hatching, and naked-pair chains.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="btn-open-lessons" type="button" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-base shadow-sm transition-all cursor-pointer">📘 Guided Lessons</button>
+        <button id="btn-start-session" type="button" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base sm:text-lg shadow-sm transition-all cursor-pointer">Start Combined Sprint ↵</button>
+      </div>
+      <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400 font-medium">
+        Engineered by <span class="text-slate-600 font-semibold">Sarvesh Tripathi</span> • Zero-Scratch-Paper Quantitative &amp; Logic Trainer
+      </div>
+    </section>
+
+    <!-- GUIDED LESSONS SCREEN (Math + Sequence + Latin Squares) -->
+    <section id="screen-lessons" hidden class="max-w-3xl mx-auto w-full space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-1.5">Interactive Academy</span>
+            <h2 id="lesson-cat-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Guided Lessons &amp; Shortcuts</h2>
+          </div>
+          <button id="btn-lessons-home" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold border border-slate-300 cursor-pointer">← Back Home</button>
+        </div>
+
+        <!-- Category Switcher -->
+        <div id="lesson-cat-tabs" role="tablist" aria-label="Lesson Categories" class="flex flex-wrap gap-2 mb-5">
+          <button type="button" role="tab" data-cat="math" aria-selected="true" class="lesson-cat-tab px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">∑ Mental Math (10)</button>
+          <button type="button" role="tab" data-cat="sequence" aria-selected="false" class="lesson-cat-tab px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">◇ Figure Sequences (5)</button>
+          <button type="button" role="tab" data-cat="latin" aria-selected="false" class="lesson-cat-tab px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">⊞ Latin Squares (3)</button>
+        </div>
+
+        <!-- 3-Step Strategy Framework (Dynamic per category) -->
+        <div id="lesson-framework" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- WORKBENCH: MENTAL MATH LESSONS -->
+      <div id="lesson-panel-math" class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Math Archetype</div>
+          <button id="btn-math-lesson-new" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold cursor-pointer hover:brightness-105">↻ Generate New Example</button>
+        </div>
+        <div id="math-lesson-tabs" role="tablist" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="math-lesson-title" class="text-base sm:text-lg font-extrabold text-slate-900"></h3>
+            <p id="math-lesson-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <span id="math-lesson-cue" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-indigo-600"></span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="math-lesson-target" class="inline-flex items-center px-3 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm"></span>
+            <span id="math-lesson-ans-pill" class="px-3 py-1 rounded-lg bg-emerald-50/70 border border-emerald-200 text-emerald-700 font-mono font-extrabold text-xs sm:text-sm"></span>
+          </div>
+          <div id="math-lesson-problem"></div>
+          <div id="math-lesson-steps" class="space-y-2 pt-3 border-t border-slate-200"></div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Quick Practice Check (Untimed)</span>
+              <p class="text-xs text-slate-500">Apply the shortcut mentally—zero scratch paper.</p>
+            </div>
+            <button id="btn-math-lesson-quiz" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer">New Practice Problem</button>
+          </div>
+          <div id="math-lesson-quiz-target" class="text-sm font-extrabold text-indigo-600"></div>
+          <div id="math-lesson-quiz-problem"></div>
+          <form id="math-lesson-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5" autocomplete="off" novalidate>
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                <span id="math-lesson-prefix" class="font-mono font-bold text-sm text-slate-500">Ans =</span>
+              </div>
+              <input id="math-lesson-input" type="text" inputmode="numeric" placeholder="Integer" maxlength="7"
+                class="w-full pl-20 pr-3 py-2.5 rounded-xl border-2 border-slate-300 text-lg font-mono font-bold outline-none" />
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm cursor-pointer">Check ↵</button>
+          </form>
+          <div id="math-lesson-feedback" hidden aria-live="polite" class="rounded-xl p-3.5 border text-xs sm:text-sm"></div>
+        </div>
+      </div>
+
+      <!-- WORKBENCH: FIGURE SEQUENCE LESSONS -->
+      <div id="lesson-panel-sequence" hidden class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Sequence Archetype</div>
+          <button id="btn-lesson-new-example" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold cursor-pointer hover:brightness-105">↻ Generate New Example</button>
+        </div>
+        <div id="lesson-tabs" role="tablist" aria-label="Sequence Archetypes" class="flex flex-wrap gap-2"></div>
+
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="lesson-arch-title" class="text-base sm:text-lg font-extrabold text-slate-900"></h3>
+            <p id="lesson-arch-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <button id="btn-lesson-toggle-all" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Show All Layers</button>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Sequence Progression (Frames 1 → 5 + Target 6th)</span>
+            <span id="lesson-highlight-badge" class="text-xs font-bold text-indigo-600">Viewing: All Elements</span>
+          </div>
+          <div id="lesson-figure-row" class="text-slate-900"></div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tap an Element Below to Isolate Its Layer &amp; Rule</div>
+          <div id="lesson-elements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Quick Practice Check (Untimed)</span>
+              <p class="text-xs text-slate-500">Test this archetype on a fresh puzzle—spot the near-miss distractors before jumping into the sprint.</p>
+            </div>
+            <button id="btn-lesson-new-quiz" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer">New Practice Puzzle</button>
+          </div>
+          <div id="lesson-quiz-row" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-slate-900"></div>
+          <div id="lesson-option-row" class="text-slate-900"></div>
+          <div id="lesson-quiz-feedback" hidden aria-live="polite" class="rounded-xl p-3.5 border text-xs sm:text-sm"></div>
+        </div>
+      </div>
+
+      <!-- WORKBENCH: LATIN SQUARE LESSONS -->
+      <div id="lesson-panel-latin" hidden class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Latin Square Technique</div>
+          <button id="btn-latin-lesson-new" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold cursor-pointer hover:brightness-105">↻ Generate New Grid</button>
+        </div>
+        <div id="latin-lesson-tabs" role="tablist" class="flex flex-wrap gap-2"></div>
+
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="latin-lesson-title" class="text-base sm:text-lg font-extrabold text-slate-900"></h3>
+            <p id="latin-lesson-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <span id="latin-lesson-ans-pill" class="px-3 py-1 rounded-lg bg-emerald-50/70 border border-emerald-200 text-emerald-700 font-mono font-extrabold text-xs sm:text-sm"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 text-center">Tap any cell for row/col crosshair</div>
+            <div id="latin-lesson-grid"></div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Tap a deduction step to highlight its cell</div>
+            <div id="latin-lesson-steps" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Quick Practice Check (Untimed)</span>
+              <p class="text-xs text-slate-500">Find the unique value for the highlighted <span class="font-mono font-bold">?</span> cell.</p>
+            </div>
+            <button id="btn-latin-lesson-quiz" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer">New Practice Grid</button>
+          </div>
+          <div id="latin-lesson-quiz-grid"></div>
+          <div id="latin-lesson-quiz-opts" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-md mx-auto"></div>
+          <div id="latin-lesson-feedback" hidden aria-live="polite" class="rounded-xl p-3.5 border text-xs sm:text-sm"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div id="lessons-cta-title" class="text-sm font-extrabold text-slate-900">Ready to test your speed &amp; deduction instincts?</div>
+          <div id="lessons-cta-sub" class="text-xs text-slate-500">20-question timed sprint with live pacing &amp; voice coaching.</div>
+        </div>
+        <button id="btn-lessons-start-sprint" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition-all cursor-pointer">Start Sprint ↵</button>
+      </div>
+    </section>
+
+    <!-- ACTIVE DRILL -->
+    <section id="screen-drill" hidden class="max-w-2xl mx-auto w-full space-y-4">
+      <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-3.5">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <span id="pace-header-label" class="text-xs font-bold uppercase tracking-wider text-amber-700">Live pacing · 40s/question</span>
+          <span id="pace-status" class="text-xs font-bold text-slate-600">On pace</span>
+        </div>
+        <div class="h-3 rounded-full bg-amber-100 overflow-hidden"><div id="pace-bar" class="h-full rounded-full transition-all duration-200" style="width:0%"></div></div>
+        <div class="flex justify-between text-[11px] text-slate-500 mt-1.5"><span id="pace-elapsed">0.0s elapsed</span><span id="pace-target">40s pacing target</span></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 px-3.5 py-3 shadow-sm"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Progress</div><div id="display-progress" class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono mt-0.5">1 / 20</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 px-3.5 py-3 shadow-sm"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">This Question</div><div id="display-q-timer" class="text-lg sm:text-xl font-extrabold font-mono mt-0.5 t-ok">0.0s</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 px-3.5 py-3 shadow-sm"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sprint Clock</div><div id="display-total-timer" class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono mt-0.5">0.0s</div></div>
+      </div>
+
+      <div id="problem-card" class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-4 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="target-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">Target:</span>
+            <span id="target-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-extrabold text-sm sm:text-base shadow-sm">
+              <span id="target-prompt">Find the value of D</span>
+            </span>
+          </div>
+          <span id="badge-archetype" class="text-xs font-bold px-2.5 py-1 rounded-lg border badge-lin">Sum + Diff Pair</span>
+        </div>
+
+        <!-- MATH QUESTION STAGE -->
+        <div id="math-stage">
+          <div id="problem-display" class="mb-6"></div>
+          <form id="answer-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3" autocomplete="off" novalidate>
+            <div class="relative flex-1">
+              <label for="answer-input" class="sr-only">Enter integer answer</label>
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <span id="input-prefix" class="font-mono font-bold text-base sm:text-lg text-slate-500">Ans =</span>
+              </div>
+              <input id="answer-input" type="text" inputmode="numeric" placeholder="Integer" maxlength="7"
+                class="w-full pl-24 pr-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 text-xl font-mono font-bold text-slate-900 placeholder:text-slate-300 placeholder:font-sans placeholder:font-normal placeholder:text-base outline-none transition-all bg-white" />
+            </div>
+            <button id="btn-submit-answer" type="submit" class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-base shadow-sm transition-all cursor-pointer">
+              Submit ↵
+            </button>
+          </form>
+
+          <div id="touch-keypad" class="mt-4 grid grid-cols-6 gap-2 sm:hidden">
+            <button type="button" data-key="1" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">1</button>
+            <button type="button" data-key="2" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">2</button>
+            <button type="button" data-key="3" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">3</button>
+            <button type="button" data-key="4" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">4</button>
+            <button type="button" data-key="5" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">5</button>
+            <button type="button" data-key="BACK" aria-label="Backspace" class="keypad-btn py-2.5 rounded-xl bg-rose-50 active:bg-rose-100 font-bold text-sm text-rose-700 border border-rose-200">⌫</button>
+            <button type="button" data-key="6" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">6</button>
+            <button type="button" data-key="7" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">7</button>
+            <button type="button" data-key="8" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">8</button>
+            <button type="button" data-key="9" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">9</button>
+            <button type="button" data-key="0" class="keypad-btn py-2.5 rounded-xl bg-slate-100 active:bg-slate-200 font-mono font-bold text-lg text-slate-800 border border-slate-200">0</button>
+            <button type="button" data-key="SIGN" aria-label="Toggle sign" class="keypad-btn py-2.5 rounded-xl bg-amber-100 active:bg-amber-200 font-mono font-bold text-base text-amber-900 border border-amber-300">+/−</button>
+          </div>
+        </div>
+
+        <!-- FIGURE SEQUENCE STAGE -->
+        <div id="seq-stage" hidden>
+          <div id="figure-row" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-5 text-slate-900"></div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Choose the 6th figure <span class="font-mono normal-case opacity-70">(keys 1–4 or A–D)</span></div>
+          <div id="option-row" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-slate-900"></div>
+        </div>
+
+        <!-- LATIN SQUARE STAGE -->
+        <div id="latin-stage" hidden>
+          <div class="text-xs text-slate-500 text-center mb-3">Each digit appears once per row &amp; column. Tap any cell to highlight its row &amp; column.</div>
+          <div id="latin-grid" class="mb-5"></div>
+          <div id="latin-prompt-label" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 text-center">Select value for ? cell</div>
+          <div id="latin-options" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-md mx-auto"></div>
+        </div>
+
+        <!-- SHARED FEEDBACK PANEL -->
+        <div id="feedback-panel" hidden aria-live="polite" class="mt-5 rounded-xl p-4 sm:p-5 border">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div id="feedback-headline" class="font-extrabold text-base sm:text-lg"></div>
+              <p id="feedback-subtext" class="text-sm mt-1 leading-relaxed"></p>
+            </div>
+            <button id="btn-next-question" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold cursor-pointer">Next ↵</button>
+          </div>
+          <div id="feedback-steps" class="fb-steps mt-3 pt-3 border-t text-xs sm:text-sm space-y-1.5 font-medium"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 text-xs text-slate-500 px-1">
+        <span id="footer-tip" class="min-w-0">Tip: Isolate one sub-element or look for a 1-step cancellation shortcut.</span>
+        <div class="shrink-0 flex items-center gap-3">
+          <select id="voice-select" aria-label="Voice" title="Choose voice"></select>
+          <button id="btn-voice" type="button" aria-pressed="true" class="text-slate-600 hover:text-indigo-600 font-semibold cursor-pointer">🔊 Voice: On</button>
+          <button id="btn-abort-sprint" type="button" class="text-slate-500 hover:text-rose-600 font-semibold underline cursor-pointer">End Session</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE SCORECARD -->
+    <section id="screen-summary" hidden class="max-w-2xl mx-auto w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
+        <div>
+          <span id="summary-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 sb-good">Sprint Complete</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Performance Scorecard</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-home" type="button" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm border border-slate-300 cursor-pointer">Home</button>
+          <button id="btn-restart-sprint" type="button" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all cursor-pointer">Run Another Sprint ↵</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Accuracy</div>
+          <div id="stat-accuracy" class="text-2xl font-extrabold text-slate-900 font-mono mt-1">100%</div>
+          <div id="stat-fraction" class="text-xs text-slate-500 mt-0.5">20 / 20 correct</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Avg / Question</div>
+          <div id="stat-avg-time" class="text-2xl font-extrabold text-indigo-600 font-mono mt-1">14.4s</div>
+          <div id="stat-pace-label" class="text-xs font-semibold mt-0.5 pace-good">On target!</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Time</div>
+          <div id="stat-total-time" class="text-2xl font-extrabold text-slate-900 font-mono mt-1">288.0s</div>
+          <div id="stat-mode-tag" class="text-xs text-slate-500 mt-0.5">Combined 20-Q Sprint</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="stat-split-label" class="text-xs font-bold uppercase tracking-wider text-slate-400">Breakdown</div>
+          <div id="stat-split" class="text-base sm:text-lg font-extrabold text-slate-900 font-mono mt-1.5">—</div>
+          <div id="stat-split-sub" class="text-xs text-slate-500 mt-0.5">correct by type</div>
+        </div>
+      </div>
+
+      <p id="summary-insight" class="text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 leading-relaxed"></p>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Question review</h3>
+        <div id="review-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = function (id) { return document.getElementById(id); };
+  function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function pick(a) { return a[rand(0, a.length - 1)]; }
+  function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = rand(0, i), t = r[i]; r[i] = r[j]; r[j] = t; } return r; }
+  function mod(n, m) { return ((n % m) + m) % m; }
+
+  /* =========================================================================
+     PART 1: MENTAL MATH GENERATORS (4-Var Linear & dMAT Quadratics)
+     ========================================================================= */
+  const VARS = ['A', 'B', 'C', 'D'];
+  function nz(n) { let v; do { v = rand(-n, n); } while (v === 0); return v; }
+  function M(n) { return n < 0 ? '−' + (-n) : String(n); }
+  function P(n) { return n < 0 ? '(' + M(n) + ')' : String(n); }
+  function term(n, sym, first) {
+    const abs = Math.abs(n);
+    const coef = (sym && abs === 1) ? '' : String(abs);
+    const body = coef + sym;
+    if (first) return (n < 0 ? '−' : '') + body;
+    return (n < 0 ? ' − ' : ' + ') + body;
+  }
+  function quadStr(a, b, c) {
+    let s = term(a, 'x²', true);
+    if (b !== 0) s += term(b, 'x', false);
+    if (c !== 0) s += term(c, '', false);
+    return s + ' = 0';
+  }
+  function val() { return Math.random() < 0.8 ? rand(2, 15) : -rand(2, 9); }
+  function makeVals() { const v = {}; VARS.forEach(function (k) { v[k] = val(); }); return v; }
+  function lin(coefs, vals) {
+    let s = '', first = true, rhs = 0;
+    Object.keys(coefs).forEach(function (v) {
+      const c = coefs[v];
+      if (!c) return;
+      s += term(c, v, first); first = false; rhs += c * vals[v];
+    });
+    return { text: s + ' = ' + M(rhs), rhs: rhs };
+  }
+  function noise(need) {
+    for (let tries = 0; tries < 60; tries++) {
+      const coefs = {}; let n = 0;
+      VARS.forEach(function (v) {
+        if (need.indexOf(v) >= 0 || Math.random() < 0.5) { coefs[v] = pick([-3, -2, -1, 1, 2, 3]); n++; }
+      });
+      if (n >= 2) return coefs;
+    }
+    return { A: 1, B: 1 };
+  }
+  function build(items, vals) {
+    const eqs = items.map(function (it) {
+      const e = it.text !== undefined ? { text: it.text, rhs: it.rhs } : lin(it.coefs, vals);
+      e.key = it.key; return e;
+    });
+    const order = shuffle(eqs); const num = {}, by = {};
+    order.forEach(function (e, i) { num[e.key] = i + 1; by[e.key] = e; });
+    return { order: order, num: num, by: by };
+  }
+  function linHtml(order) {
+    return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' + order.map(function (e, i) {
+      return '<div class="eq-box bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 font-mono font-bold text-base sm:text-lg text-slate-900"><span class="text-xs text-slate-400 font-semibold shrink-0">(' + (i + 1) + ')</span><span>' + e.text + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function linQ(arch, v, ans, g, steps, meta) {
+    const t = 'Find the value of ' + v;
+    return { kind: 'linear', pace: 40, arch: arch, targetHtml: t, targetText: t, prefix: v + ' =', answer: ans, html: linHtml(g.order), steps: steps, meta: meta };
+  }
+  function qHtml(ctx, eq) {
+    return '<div class="text-center space-y-2.5"><div class="text-xs sm:text-sm font-semibold text-slate-500">' + ctx + '</div><div class="font-mono font-bold text-slate-900 text-2xl sm:text-3xl break-words">' + eq + '</div></div>';
+  }
+  function quadQ(arch, tHtml, tText, prefix, ans, ctx, eq, steps, meta) {
+    return { kind: 'quad', pace: 40, arch: arch, targetHtml: tHtml, targetText: tText, prefix: prefix, answer: ans, html: qHtml(ctx, eq), steps: steps, meta: meta };
+  }
+  function u(w) { return '<u class="decoration-2 underline-offset-2">' + w + '</u>'; }
+
+  function qSumDiff() {
+    const vals = makeVals(), r = shuffle(VARS), X = r[0], Y = r[1], Z = r[2], W = r[3];
+    const a = pick([1, 1, 2, 3]), b = pick([1, 1, 2, 3]), askX = Math.random() < 0.5;
+    const g = build([
+      { key: 's', coefs: { [X]: a, [Y]: b } },
+      { key: 'd', coefs: { [X]: a, [Y]: -b } },
+      { key: 'n1', coefs: noise([Z, W]) },
+      { key: 'n2', coefs: noise([X, Z]) }
+    ], vals);
+    const s = g.by.s.rhs, d = g.by.d.rhs;
+    const decoy = 'Equations (' + g.num.n1 + ') and (' + g.num.n2 + ') are decoys.';
+    let steps;
+    if (askX) {
+      steps = [
+        'Equations (' + g.num.s + ') and (' + g.num.d + ') have the same ' + X + ' term and opposite ' + Y + ' terms. Add them.',
+        M(s) + ' + ' + P(d) + ' = ' + M(s + d) + ', so ' + (2 * a) + X + ' = ' + M(s + d) + '.',
+        X + ' = ' + M(s + d) + ' ÷ ' + (2 * a) + ' = ' + M(vals[X]) + '. ' + decoy
+      ];
+    } else {
+      steps = [
+        'Subtract (' + g.num.d + ') from (' + g.num.s + '): the ' + X + ' terms cancel.',
+        M(s) + ' − ' + P(d) + ' = ' + M(s - d) + ', so ' + (2 * b) + Y + ' = ' + M(s - d) + '.',
+        Y + ' = ' + M(s - d) + ' ÷ ' + (2 * b) + ' = ' + M(vals[Y]) + '. ' + decoy
+      ];
+    }
+    return linQ('Sum + Diff Pair', askX ? X : Y, askX ? vals[X] : vals[Y], g, steps, {
+      cue: 'Add & Halve',
+      desc: 'Spot two equations with matching variables and one flipped sign (+ vs −). Add or subtract them directly and ignore the other two decoy equations.'
+    });
+  }
+
+  function qCancel() {
+    const vals = makeVals(), r = shuffle(VARS), X = r[0], Y = r[1], Z = r[2], W = r[3];
+    const k = pick([1, 1, 2, 3]), m = pick([1, 1, 2]), z = pick([1, 1, 2]);
+    const g = build([
+      { key: 'p', coefs: { [Y]: m, [X]: k, [Z]: z } },
+      { key: 'q', coefs: { [Y]: m, [X]: -k, [Z]: z } },
+      { key: 'n1', coefs: noise([W, X]) },
+      { key: 'n2', coefs: noise([W, Y]) }
+    ], vals);
+    const p = g.by.p.rhs, q = g.by.q.rhs;
+    const steps = [
+      'Equations (' + g.num.p + ') and (' + g.num.q + ') match except for the sign on ' + (k === 1 ? '' : k) + X + '. The ' + Y + ' and ' + Z + ' parts cancel on subtraction.',
+      M(p) + ' − ' + P(q) + ' = ' + M(p - q) + ', so ' + (2 * k) + X + ' = ' + M(p - q) + '.',
+      X + ' = ' + M(p - q) + ' ÷ ' + (2 * k) + ' = ' + M(vals[X]) + '. Equations (' + g.num.n1 + ') and (' + g.num.n2 + ') are decoys.'
+    ];
+    return linQ('Vertical Cancel', X, vals[X], g, steps, {
+      cue: '1-Step Subtract',
+      desc: 'Two 3-variable equations look nearly identical except one term flips sign. Subtracting wipes out two variables at once!'
+    });
+  }
+
+  function qRatio() {
+    const r = shuffle(VARS), X = r[0], Y = r[1], Z = r[2], W = r[3];
+    const k = rand(2, 5), yv = rand(2, 12);
+    const vals = {}; vals[X] = k * yv; vals[Y] = yv; vals[Z] = val(); vals[W] = val();
+    const useSum = Math.random() < 0.5, askX = Math.random() < 0.5;
+    const S = vals[X] + vals[Y], D = vals[X] - vals[Y];
+    const ratioText = Math.random() < 0.5 ? X + ' = ' + k + Y : X + ' : ' + Y + ' = ' + k + ' : 1';
+    const g = build([
+      { key: 'r', text: ratioText, rhs: 0 },
+      { key: 's', text: useSum ? X + ' + ' + Y + ' = ' + M(S) : X + ' − ' + Y + ' = ' + M(D), rhs: useSum ? S : D },
+      { key: 'n1', coefs: noise([Z, W]) },
+      { key: 'n2', coefs: noise([Y, Z]) }
+    ], vals);
+    const parts = useSum ? k + 1 : k - 1;
+    const steps = [
+      'Read the ratio: ' + X + ' = ' + k + Y + '. Substitute it into (' + g.num.s + ').',
+      k + Y + (useSum ? ' + ' : ' − ') + Y + ' = ' + (parts === 1 ? '' : parts) + Y + ' = ' + M(useSum ? S : D) + '.',
+      parts === 1 ? Y + ' = ' + M(yv) + '.' : Y + ' = ' + M(useSum ? S : D) + ' ÷ ' + parts + ' = ' + M(yv) + '.'
+    ];
+    if (askX) steps.push(X + ' = ' + k + ' × ' + yv + ' = ' + M(k * yv) + '. Equations (' + g.num.n1 + ') and (' + g.num.n2 + ') are decoys.');
+    else steps[2] += ' Equations (' + g.num.n1 + ') and (' + g.num.n2 + ') are decoys.';
+    return linQ('Clean Ratio', askX ? X : Y, askX ? vals[X] : vals[Y], g, steps, {
+      cue: 'Ratio Parts',
+      desc: 'Think in parts: if X = kY, then X + Y is (k+1) parts and X − Y is (k−1) parts. Divide the total by the part count.'
+    });
+  }
+
+  function qOverlap() {
+    const vals = makeVals(), r = shuffle(VARS), P1 = r[0], P2 = r[1], P3 = r[2], P4 = r[3];
+    const g = build([
+      { key: 'e12', coefs: { [P1]: 1, [P2]: 1 } },
+      { key: 'e23', coefs: { [P2]: 1, [P3]: 1 } },
+      { key: 'e34', coefs: { [P3]: 1, [P4]: 1 } },
+      { key: 'e14', coefs: { [P1]: 1, [P4]: 1 } }
+    ], vals);
+    const opts = [
+      { a: P4, b: P2, pos: 'e34', neg: 'e23', shared: P3 },
+      { a: P1, b: P3, pos: 'e12', neg: 'e23', shared: P2 },
+      { a: P2, b: P4, pos: 'e23', neg: 'e34', shared: P3 },
+      { a: P3, b: P1, pos: 'e23', neg: 'e12', shared: P2 }
+    ];
+    const o = pick(opts);
+    const pos = g.by[o.pos].rhs, neg = g.by[o.neg].rhs, ans = vals[o.a] - vals[o.b];
+    const t = 'Find ' + o.a + ' − ' + o.b;
+    const steps = [
+      'Do not solve for single letters. Subtract (' + g.num[o.neg] + ') from (' + g.num[o.pos] + '); the shared ' + o.shared + ' cancels.',
+      M(pos) + ' − ' + P(neg) + ' = ' + M(ans) + '.',
+      'That is ' + o.a + ' − ' + o.b + ' = ' + M(ans) + ' in one step.'
+    ];
+    return { kind: 'linear', pace: 40, arch: 'Overlap Differences', targetHtml: t, targetText: t, prefix: o.a + ' − ' + o.b + ' =', answer: ans, html: linHtml(g.order), steps: steps, meta: {
+      cue: 'Never Solve Singletons',
+      desc: 'When asked for X − Y, find two equations containing X and Y that share a third letter. Subtracting cancels the bridge letter.'
+    } };
+  }
+
+  function qTriples() {
+    const vals = makeVals(), T = pick(VARS);
+    const total = VARS.reduce(function (s, v) { return s + vals[v]; }, 0);
+    const items = VARS.map(function (v) {
+      const c = {}; VARS.forEach(function (w) { if (w !== v) c[w] = 1; });
+      return { key: 'm' + v, coefs: c };
+    });
+    const g = build(items, vals);
+    const sumRhs = g.order.reduce(function (s, e) { return s + e.rhs; }, 0);
+    const miss = g.by['m' + T].rhs;
+    const steps = [
+      'Each letter appears in three of the four equations. Add all four: 3(A + B + C + D) = ' + M(sumRhs) + '.',
+      'A + B + C + D = ' + M(sumRhs) + ' ÷ 3 = ' + M(total) + '.',
+      'Equation (' + g.num['m' + T] + ') is the one missing ' + T + ': ' + T + ' = ' + M(total) + ' − ' + P(miss) + ' = ' + M(vals[T]) + '.'
+    ];
+    return linQ('Rotating Triples', T, vals[T], g, steps, {
+      cue: 'Sum ÷ 3',
+      desc: 'Each variable appears 3 times across the 4 equations. Sum all 4 right-hand sides, divide by 3 for (A+B+C+D), then subtract the equation missing your target.'
+    });
+  }
+
+  function qMonic() {
+    let r1, r2; do { r1 = nz(12); r2 = nz(12); } while (r1 === r2);
+    const b = -(r1 + r2), c = r1 * r2, larger = Math.random() < 0.5;
+    const p = -r1, q = -r2, ans = larger ? Math.max(r1, r2) : Math.min(r1, r2);
+    const sg = function (n) { return n < 0 ? '− ' + (-n) : '+ ' + n; };
+    const word = larger ? 'larger' : 'smaller';
+    return quadQ('Monic Root Pair', 'Find the ' + u(word) + ' root', 'Find the ' + word + ' root', 'x =', ans,
+      'Solve for x', quadStr(1, b, c), [
+        'Find two numbers that multiply to ' + M(c) + ' and add to ' + M(b) + ': ' + M(p) + ' and ' + M(q) + '.',
+        'So (x ' + sg(p) + ')(x ' + sg(q) + ') = 0. Flip each sign to get the roots: x = ' + M(r1) + ' or x = ' + M(r2) + '.',
+        'The ' + word + ' root is ' + M(ans) + '.'
+      ], {
+        cue: 'Product & Sum',
+        desc: 'Find two factors of c that add to b, then flip their signs—or directly find two numbers summing to −b and multiplying to c.'
+      });
+  }
+
+  function qFraction() {
+    let r1, r2; do { r1 = nz(9); r2 = nz(9); } while (r1 === r2);
+    const S = r1 + r2, Pp = r1 * r2, larger = Math.random() < 0.5;
+    const ans = larger ? Math.max(r1, r2) : Math.min(r1, r2), word = larger ? 'larger' : 'smaller';
+    return quadQ('Fraction Disguise', 'Find the ' + u(word) + ' root', 'Find the ' + word + ' root', 'x =', ans,
+      'Solve for x', 'x ' + (Pp < 0 ? '−' : '+') + ' ' + Math.abs(Pp) + '/x = ' + M(S), [
+        'Multiply every term by x: ' + quadStr(1, -S, Pp) + '.',
+        'Roots multiply to ' + M(Pp) + ' and add to ' + M(S) + ': ' + M(r1) + ' and ' + M(r2) + '.',
+        'The ' + word + ' root is ' + M(ans) + '.'
+      ], {
+        cue: 'Multiply by x',
+        desc: 'In x + P/x = S, P is already the root product and S is already the root sum! No quadratic formula needed.'
+      });
+  }
+
+  function qEqual() {
+    if (Math.random() < 0.5) {
+      const a = 1, t = rand(2, 9);
+      const c = a * t * t, k = 2 * a * t;
+      return quadQ('Equal-Root Discriminant', 'Find k, where ' + u('k &gt; 0'), 'Find k, where k > 0', 'k =', k,
+        'This equation has equal roots', term(a, 'x²', true) + ' + kx' + term(c, '', false) + ' = 0', [
+          'Equal roots means the discriminant is zero: k² = 4ac = 4 × ' + a + ' × ' + c + ' = ' + (4 * a * c) + '.',
+          'k = √' + (4 * a * c) + ' = ' + k + '. Take the positive value.'
+        ], {
+          cue: 'b² = 4ac',
+          desc: 'Equal roots occur when the quadratic is a perfect square: b² = 4ac (or k = 2√c when a = 1).'
+        });
+    }
+    const a = 1, j = rand(2, 7);
+    const b = (Math.random() < 0.5 ? -1 : 1) * 2 * a * j, k = a * j * j;
+    return quadQ('Equal-Root Discriminant', 'Find k', 'Find k', 'k =', k,
+      'This equation has equal roots', term(a, 'x²', true) + term(b, 'x', false) + ' + k = 0', [
+        'Equal roots means b² = 4ak, so k = b² ÷ 4a.',
+        'k = ' + (b * b) + ' ÷ ' + (4 * a) + ' = ' + k + '.'
+      ], {
+        cue: '(b/2)² = k',
+        desc: 'When a = 1 and roots are equal, the constant term k is simply half of b, squared: (b ÷ 2)².'
+      });
+  }
+
+  function qVieta() {
+    const a = 1; let S, Pp;
+    do { S = rand(-9, 9); Pp = rand(-15, 15); } while (S * S - 4 * Pp < 0 || (S === 0 && Pp === 0));
+    const b = -a * S, c = a * Pp, sq = Math.random() < 0.5;
+    const ans = sq ? S * S - 2 * Pp : S * S - 4 * Pp;
+    const t = sq ? 'Find α² + β²' : 'Find (α − β)²';
+    return quadQ('Vieta Sum / Product', t, t, 'Ans =', ans,
+      'α and β are the roots of', quadStr(a, b, c), [
+        'No need to solve it. Vieta: α + β = −b/a = ' + M(S) + ' and αβ = c/a = ' + M(Pp) + '.',
+        sq ? 'α² + β² = (α + β)² − 2αβ = ' + (S * S) + ' − 2(' + M(Pp) + ') = ' + M(ans) + '.'
+           : '(α − β)² = (α + β)² − 4αβ = ' + (S * S) + ' − 4(' + M(Pp) + ') = ' + M(ans) + '.'
+      ], {
+        cue: 'Vieta Identities',
+        desc: 'Never solve for individual roots! Read S = −b and P = c directly, then plug into S² − 2P or S² − 4P.'
+      });
+  }
+
+  function qKnown() {
+    let r, s; do { r = nz(9); s = nz(9); } while (r === s);
+    const c = r * s, askK = Math.random() < 0.5, k = -(r + s);
+    const eq = 'x² + kx' + term(c, '', false) + ' = 0';
+    const ctx = 'x = ' + M(r) + ' is one root of';
+    const common = 'Roots multiply to c, so the other root is ' + M(c) + ' ÷ ' + P(r) + ' = ' + M(s) + '.';
+    if (!askK) {
+      return quadQ('Known-Root Division', 'Find the ' + u('other') + ' root', 'Find the other root', 'x =', s, ctx, eq, [
+        'The product of the roots is c = ' + M(c) + '.',
+        common
+      ], {
+        cue: 'c ÷ Known Root',
+        desc: 'Divide the constant c by the given root to get the second root instantly; then k = −(r₁ + r₂).'
+      });
+    }
+    return quadQ('Known-Root Division', 'Find k', 'Find k', 'k =', k, ctx, eq, [
+      common,
+      'Roots add to −k, so k = −(' + M(r) + ' ' + (s < 0 ? '−' : '+') + ' ' + Math.abs(s) + ') = ' + M(k) + '.'
+    ], {
+      cue: 'c ÷ Root → −Sum',
+      desc: 'Divide the constant c by the given root to find the second root, then negate the sum of both roots to get k.'
+    });
+  }
+
+  const LIN = [qSumDiff, qCancel, qRatio, qOverlap, qTriples];
+  const QUAD = [qMonic, qFraction, qEqual, qVieta, qKnown];
+  const ALL_MATH = LIN.concat(QUAD);
+
+  /* =========================================================================
+     PART 2: FIGURE SEQUENCE GENERATORS (5 Composite Archetypes)
+     ========================================================================= */
+  function svg(inner) { return '<svg viewBox="0 0 100 100" class="fig" aria-hidden="true">' + inner + '</svg>'; }
+  function pt(cx, cy, r, deg) {
+    const a = deg * Math.PI / 180;
+    return (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1);
+  }
+  function polyPts(cx, cy, n, r, rotDeg) {
+    const o = [];
+    for (let i = 0; i < n; i++) o.push(pt(cx, cy, r, -90 + (rotDeg || 0) + 360 * i / n).replace(' ', ','));
+    return o.join(' ');
+  }
+  function fillAttr(f) {
+    if (f === 2) return 'fill="currentColor"';
+    if (f === 1) return 'fill="currentColor" fill-opacity=".32"';
+    return 'fill="none"';
+  }
+  function drawToken(kind, cx, cy, r, fillMode, rotDeg) {
+    const sw = 'stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+    const fa = fillAttr(fillMode || 0);
+    const tr = rotDeg ? ' transform="rotate(' + rotDeg + ' ' + cx + ' ' + cy + ')"' : '';
+    if (kind === 'dot' || kind === 'circle') return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" ' + fa + ' ' + sw + tr + '/>';
+    if (kind === 'square') return '<rect x="' + (cx - r * 0.85) + '" y="' + (cy - r * 0.85) + '" width="' + (r * 1.7) + '" height="' + (r * 1.7) + '" rx="1.5" ' + fa + ' ' + sw + tr + '/>';
+    if (kind === 'diamond') {
+      const p = cx + ',' + (cy - r) + ' ' + (cx + r) + ',' + cy + ' ' + cx + ',' + (cy + r) + ' ' + (cx - r) + ',' + cy;
+      return '<polygon points="' + p + '" ' + fa + ' ' + sw + tr + '/>';
+    }
+    if (kind === 'triangle') return '<polygon points="' + polyPts(cx, cy, 3, r * 1.1, rotDeg || 0) + '" ' + fa + ' ' + sw + '/>';
+    if (kind === 'cross') {
+      const d = r * 0.78;
+      return '<g' + tr + '><line x1="' + (cx - d) + '" y1="' + (cy - d) + '" x2="' + (cx + d) + '" y2="' + (cy + d) + '" ' + sw + '/>' +
+             '<line x1="' + (cx + d) + '" y1="' + (cy - d) + '" x2="' + (cx - d) + '" y2="' + (cy + d) + '" ' + sw + '/></g>';
+    }
+    if (kind === 'plus') {
+      const d = r * 0.88;
+      return '<g' + tr + '><line x1="' + cx + '" y1="' + (cy - d) + '" x2="' + cx + '" y2="' + (cy + d) + '" ' + sw + '/>' +
+             '<line x1="' + (cx - d) + '" y1="' + cy + '" x2="' + (cx + d) + '" y2="' + cy + '" ' + sw + '/></g>';
+    }
+    if (kind === 'ring') return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" ' + sw + '/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.36) + '" fill="currentColor"/>';
+    if (kind === 'arrow') {
+      return '<g transform="rotate(' + (rotDeg || 0) + ' ' + cx + ' ' + cy + ')"><line x1="' + cx + '" y1="' + (cy + r * 0.9) + '" x2="' + cx + '" y2="' + (cy - r * 0.7) + '" ' + sw + '/>' +
+             '<polyline points="' + (cx - r * 0.55) + ',' + (cy - r * 0.15) + ' ' + cx + ',' + (cy - r * 0.85) + ' ' + (cx + r * 0.55) + ',' + (cy - r * 0.15) + '" fill="none" ' + sw + '/></g>';
+    }
+    return '';
+  }
+
+  const DIR8 = ['up (12h)', 'up-right', 'right (3h)', 'down-right', 'down (6h)', 'down-left', 'left (9h)', 'up-left'];
+  const SIDE_NAMES = ['', '', '', 'triangle (3)', 'square (4)', 'pentagon (5)', 'hexagon (6)', 'heptagon (7)', 'octagon (8)'];
+
+  function aQuadrantMatrix() {
+    const cornerDir = Math.random() < 0.5 ? 1 : -1;
+    const symbols = shuffle(['circle', 'cross', 'diamond', 'triangle', 'ring', 'square']).slice(0, 4);
+    const trackedSymIdx = rand(0, 3);
+    const fillStart = rand(0, 1);
+    const polyUp = Math.random() < 0.5;
+    const polyStep = polyUp ? 1 : -1;
+    const poly0 = polyUp ? 3 : 8;
+    const centerRotStep = pick([45, -45, 90]);
+    const centerRot0 = pick([0, 45, 90, 135]);
+    const CORNERS = [[22, 22], [78, 22], [78, 78], [22, 78]];
+    const CORNER_NAMES = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+
+    const seq = function (i) {
+      const slots = [0, 1, 2, 3].map(function (s) { return mod(s + i * cornerDir, 4); });
+      const trackedFill = ((fillStart + i) % 2 === 0) ? 0 : 2;
+      return { slots: slots, trackedFill: trackedFill, sides: poly0 + i * polyStep, cRot: mod(centerRot0 + i * centerRotStep, 360) };
+    };
+    const render = function (st) {
+      let out = '<rect x="8" y="8" width="84" height="84" rx="6" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.5"/>';
+      out += '<line x1="50" y1="10" x2="50" y2="26" stroke="currentColor" stroke-opacity=".2" stroke-width="1.2"/>' +
+             '<line x1="50" y1="74" x2="50" y2="90" stroke="currentColor" stroke-opacity=".2" stroke-width="1.2"/>' +
+             '<line x1="10" y1="50" x2="26" y2="50" stroke="currentColor" stroke-opacity=".2" stroke-width="1.2"/>' +
+             '<line x1="74" y1="50" x2="90" y2="50" stroke="currentColor" stroke-opacity=".2" stroke-width="1.2"/>';
+      for (let s = 0; s < 4; s++) {
+        const xy = CORNERS[st.slots[s]];
+        const f = (s === trackedSymIdx) ? st.trackedFill : 0;
+        const elTag = (s === trackedSymIdx) ? 'el-1' : 'el-0';
+        out += '<g class="el-layer" data-el="' + elTag + '">' + drawToken(symbols[s], xy[0], xy[1], 8.5, f, 0) + '</g>';
+      }
+      out += '<g class="el-layer" data-el="el-2"><polygon points="' + polyPts(50, 50, st.sides, 16, st.cRot) + '" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></g>';
+      return svg(out);
+    };
+    const key = function (st) { return st.slots.join(',') + '|' + st.trackedFill + '|' + st.sides + '|' + st.cRot; };
+    const pool = function (ans) {
+      const cands = [];
+      cands.push({ slots: [0, 1, 2, 3].map(function (s) { return mod(s + 5 * (-cornerDir), 4); }), trackedFill: ans.trackedFill, sides: ans.sides, cRot: ans.cRot });
+      cands.push({ slots: ans.slots.slice(), trackedFill: ans.trackedFill === 2 ? 0 : 2, sides: ans.sides, cRot: ans.cRot });
+      cands.push({ slots: ans.slots.slice(), trackedFill: ans.trackedFill, sides: ans.sides + (polyUp ? -1 : 1), cRot: ans.cRot });
+      cands.push({ slots: ans.slots.slice(), trackedFill: ans.trackedFill, sides: ans.sides, cRot: mod(ans.cRot + 45, 360) });
+      const sw = ans.slots.slice(); const tmp = sw[0]; sw[0] = sw[1]; sw[1] = tmp;
+      cands.push({ slots: sw, trackedFill: ans.trackedFill, sides: ans.sides, cRot: ans.cRot });
+      return cands;
+    };
+    const ans = seq(5);
+    const trackedCorner6 = CORNER_NAMES[ans.slots[trackedSymIdx]];
+    const cornerSeqStr = [0, 1, 2, 3, 4, 5].map(function (i) { return CORNER_NAMES[seq(i).slots[trackedSymIdx]].replace('top-', 'T').replace('bottom-', 'B').replace('left', 'L').replace('right', 'R'); }).join(' → ');
+    const fillSeqStr = [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).trackedFill === 2 ? 'Solid' : 'Hollow'; }).join(' → ');
+    const polySeqStr = [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).sides + 's/' + seq(i).cRot + '°'; }).join(' → ');
+
+    return {
+      arch: 'Quadrant Matrix · 5 Elements', shortName: '1. Quadrant Matrix',
+      overview: 'Four corner symbols orbit around the perimeter while one tracked symbol flips shading and a central polygon morphs.',
+      elements: [
+        { id: 'el-0', title: 'Elements 1–3: Corner Orbit Tokens', rule: 'All 4 corner symbols shift 1 corner ' + (cornerDir > 0 ? 'clockwise' : 'anticlockwise') + ' each frame.', progression: 'All symbols advance 90° around the 4 corners every step.', elimination: 'Check which symbol sits in the top-left corner in Frame 5, then move it 1 corner ' + (cornerDir > 0 ? 'CW' : 'CCW') + ' to eliminate wrong corner layouts.' },
+        { id: 'el-1', title: 'Element 4: Alternating Fill Symbol (' + symbols[trackedSymIdx] + ')', rule: 'The ' + symbols[trackedSymIdx] + ' toggles hollow ↔ solid every step (period 2) while orbiting.', progression: fillSeqStr + ' (' + cornerSeqStr + ')', elimination: 'Because Frames 1, 3, and 5 share the same fill, Frame 6 must have the opposite fill (' + (ans.trackedFill === 2 ? 'Solid' : 'Hollow') + ').' },
+        { id: 'el-2', title: 'Element 5: Center Polygon Sides & Spin', rule: 'Sides change by ' + (polyUp ? '+1' : '-1') + ' per step while rotating ' + Math.abs(centerRotStep) + '° ' + (centerRotStep > 0 ? 'CW' : 'CCW') + '.', progression: polySeqStr, elimination: 'Count the sides in Frame 5 (' + seq(4).sides + ') and add/subtract 1 to immediately rule out options with ' + (ans.sides + (polyUp ? -1 : 1)) + ' sides.' }
+      ],
+      seq: seq, render: render, key: key, pool: pool,
+      steps: [
+        'Corner Orbit (4 elements): The four corner tokens shift 1 corner ' + (cornerDir > 0 ? 'clockwise' : 'anticlockwise') + ' each step.',
+        'Alternating Fill: The ' + symbols[trackedSymIdx] + ' toggles between hollow and solid every step; in figure 6 it lands in the ' + trackedCorner6 + ' and is ' + (ans.trackedFill === 2 ? 'solid' : 'hollow') + '.',
+        'Center Polygon (5th element): Side count goes ' + (polyUp ? 'up' : 'down') + ' by 1 per step (' + [0, 1, 2, 3, 4].map(function (i) { return seq(i).sides; }).join(' → ') + ' → ' + ans.sides + ' sides) while rotating ' + Math.abs(centerRotStep) + '° ' + (centerRotStep > 0 ? 'CW' : 'CCW') + '.'
+      ]
+    };
+  }
+
+  function aClockOrbit() {
+    const PERIM = [[16, 16], [50, 16], [84, 16], [84, 50], [84, 84], [50, 84], [16, 84], [16, 50]];
+    const PERIM_NAMES = ['top-left', 'top-mid', 'top-right', 'right-mid', 'bottom-right', 'bottom-mid', 'bottom-left', 'left-mid'];
+    const pStep = pick([1, 2, -1, -2]), p0 = rand(0, 7);
+    const longStep = pick([45, -45, 90, -90]), long0 = pick([0, 45, 90, 135, 180, 225, 270, 315]);
+    const shortStep = pick([90, -90, 135, -135, 45, -45].filter(function (d) { return d !== longStep; })), short0 = pick([0, 45, 90, 135, 180, 225, 270, 315]);
+    const countUp = Math.random() < 0.5, cStep = countUp ? 1 : -1, c0 = countUp ? 1 : 6;
+
+    const seq = function (i) { return { p: mod(p0 + i * pStep, 8), la: mod(long0 + i * longStep, 360), sa: mod(short0 + i * shortStep, 360), cnt: c0 + i * cStep }; };
+    const render = function (st) {
+      let out = '<rect x="16" y="16" width="68" height="68" rx="4" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.8"/>';
+      out += '<circle cx="50" cy="46" r="22" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/>';
+      const xy = PERIM[st.p];
+      out += '<g class="el-layer" data-el="el-0"><circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="6" fill="currentColor"/></g>';
+      const lp = pt(50, 46, 19, -90 + st.la).split(' ');
+      out += '<g class="el-layer" data-el="el-1"><line x1="50" y1="46" x2="' + lp[0] + '" y2="' + lp[1] + '" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g>';
+      const sp = pt(50, 46, 12, -90 + st.sa).split(' ');
+      out += '<g class="el-layer" data-el="el-2"><line x1="50" y1="46" x2="' + sp[0] + '" y2="' + sp[1] + '" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></g>';
+      out += '<circle cx="50" cy="46" r="2.8" fill="currentColor"/>';
+      const startX = 50 - ((st.cnt - 1) * 8) / 2;
+      let pips = '';
+      for (let k = 0; k < st.cnt; k++) pips += '<rect x="' + (startX + k * 8 - 2) + '" y="72" width="4" height="7" rx="1" fill="currentColor"/>';
+      out += '<g class="el-layer" data-el="el-3">' + pips + '</g>';
+      return svg(out);
+    };
+    const key = function (st) { return st.p + '|' + st.la + '|' + st.sa + '|' + st.cnt; };
+    const pool = function (ans) {
+      return [
+        { p: ans.p, la: mod(ans.la + 45, 360), sa: ans.sa, cnt: ans.cnt },
+        { p: ans.p, la: mod(ans.la - 45, 360), sa: ans.sa, cnt: ans.cnt },
+        { p: ans.p, la: ans.la, sa: mod(ans.sa + 45, 360), cnt: ans.cnt },
+        { p: ans.p, la: ans.la, sa: mod(ans.sa + 90, 360), cnt: ans.cnt },
+        { p: mod(ans.p + 1, 8), la: ans.la, sa: ans.sa, cnt: ans.cnt },
+        { p: ans.p, la: ans.la, sa: ans.sa, cnt: ans.cnt === 6 ? 5 : ans.cnt + 1 }
+      ];
+    };
+    const ans = seq(5);
+    return {
+      arch: 'Orbit + Dual Clock · 4 Elements', shortName: '2. Orbit + Dual Clock',
+      overview: 'An outer dot orbits the 8 border points while two clock hands spin at distinct angular velocities above a tally bar.',
+      elements: [
+        { id: 'el-0', title: 'Element 1: 8-Point Perimeter Dot', rule: 'Moves ' + Math.abs(pStep) + ' spot' + (Math.abs(pStep) > 1 ? 's' : '') + ' ' + (pStep > 0 ? 'CW' : 'CCW') + ' around the 4 corners & 4 edge midpoints.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return PERIM_NAMES[seq(i).p]; }).join(' → '), elimination: 'Corners and edge midpoints both count as 1 step—never skip midpoints when counting.' },
+        { id: 'el-1', title: 'Element 2: Long Thin Clock Hand', rule: 'Rotates ' + Math.abs(longStep) + '° ' + (longStep > 0 ? 'CW' : 'CCW') + ' per step.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).la + '°'; }).join(' → '), elimination: 'Match the long hand angle (' + DIR8[ans.la / 45] + ') first to eliminate half the options in 2 seconds.' },
+        { id: 'el-2', title: 'Element 3: Short Thick Clock Hand', rule: 'Rotates independently by ' + Math.abs(shortStep) + '° ' + (shortStep > 0 ? 'CW' : 'CCW') + ' per step.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).sa + '°'; }).join(' → '), elimination: 'Check the short hand (' + DIR8[ans.sa / 45] + ') as your tie-breaker between options with the same long hand.' },
+        { id: 'el-3', title: 'Element 4: Bottom Tally Counter', rule: 'Pips ' + (countUp ? 'increase' : 'decrease') + ' by 1 per frame.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).cnt + ' pips'; }).join(' → '), elimination: 'Fastest elimination filter: Frame 6 must show exactly ' + ans.cnt + ' bottom pips.' }
+      ],
+      seq: seq, render: render, key: key, pool: pool,
+      steps: [
+        'Perimeter Dot (Element 1): Moves ' + Math.abs(pStep) + ' spot' + (Math.abs(pStep) > 1 ? 's' : '') + ' ' + (pStep > 0 ? 'CW' : 'CCW') + ' around the 8 frame points, landing at ' + PERIM_NAMES[ans.p] + '.',
+        'Long Hand (Element 2): Rotates ' + Math.abs(longStep) + '° ' + (longStep > 0 ? 'CW' : 'CCW') + ' per step → points ' + DIR8[ans.la / 45] + '.',
+        'Short Thick Hand (Element 3): Rotates ' + Math.abs(shortStep) + '° ' + (shortStep > 0 ? 'CW' : 'CCW') + ' per step → points ' + DIR8[ans.sa / 45] + '.',
+        'Bottom Tally Pips (Element 4): ' + (countUp ? 'Increases' : 'Decreases') + ' by 1 per step (' + [0, 1, 2, 3, 4].map(function (i) { return seq(i).cnt; }).join(', ') + ' → ' + ans.cnt + ' pips).'
+      ]
+    };
+  }
+
+  function aGridTracker() {
+    const CELLS = [[29, 29], [71, 29], [71, 71], [29, 71]];
+    const CELL_NAMES = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+    const permType = rand(0, 2), arrowStep = pick([90, -90]), arrow0 = pick([0, 90, 180, 270]);
+    const shadeDir = Math.random() < 0.5 ? 1 : -1, shade0 = rand(0, 2), startOrder = shuffle([0, 1, 2, 3]);
+
+    function cellAt(startCell, step) {
+      if (permType === 0) return mod(startCell + step, 4);
+      if (permType === 1) return mod(startCell - step, 4);
+      return (step % 2 === 0) ? startCell : (startCell ^ 1);
+    }
+    const seq = function (i) {
+      const grid = [0, 0, 0, 0];
+      for (let c = 0; c < 4; c++) grid[cellAt(c, i)] = startOrder[c];
+      return { grid: grid, aRot: mod(arrow0 + i * arrowStep, 360), cShade: mod(shade0 + i * shadeDir, 3) };
+    };
+    const render = function (st) {
+      let out = '<rect x="10" y="10" width="80" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>' +
+                '<line x1="50" y1="10" x2="50" y2="90" stroke="currentColor" stroke-opacity=".45" stroke-width="1.8"/>' +
+                '<line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-opacity=".45" stroke-width="1.8"/>';
+      for (let c = 0; c < 4; c++) {
+        const tok = st.grid[c], xy = CELLS[c];
+        if (tok === 0) out += '<g class="el-layer" data-el="el-1">' + drawToken('arrow', xy[0], xy[1], 11, 0, st.aRot) + '</g>';
+        else if (tok === 1) out += '<g class="el-layer" data-el="el-2">' + drawToken('circle', xy[0], xy[1], 10.5, st.cShade, 0) + '</g>';
+        else if (tok === 2) out += '<g class="el-layer" data-el="el-0">' + drawToken('diamond', xy[0], xy[1], 10.5, 0, 0) + '</g>';
+        else out += '<g class="el-layer" data-el="el-0">' + drawToken('cross', xy[0], xy[1], 10, 0, 0) + '</g>';
+      }
+      return svg(out);
+    };
+    const key = function (st) { return st.grid.join(',') + '|' + st.aRot + '|' + st.cShade; };
+    const pool = function (ans) {
+      const cands = [];
+      cands.push({ grid: ans.grid.slice(), aRot: mod(ans.aRot + 90, 360), cShade: ans.cShade });
+      cands.push({ grid: ans.grid.slice(), aRot: mod(ans.aRot + 180, 360), cShade: ans.cShade });
+      cands.push({ grid: ans.grid.slice(), aRot: ans.aRot, cShade: mod(ans.cShade + 1, 3) });
+      cands.push({ grid: ans.grid.slice(), aRot: ans.aRot, cShade: mod(ans.cShade + 2, 3) });
+      const g1 = ans.grid.slice(); const t1 = g1[0]; g1[0] = g1[2]; g1[2] = t1;
+      cands.push({ grid: g1, aRot: ans.aRot, cShade: ans.cShade });
+      const g2 = ans.grid.slice(); const t2 = g2[1]; g2[1] = g2[3]; g2[3] = t2;
+      cands.push({ grid: g2, aRot: ans.aRot, cShade: ans.cShade });
+      return cands;
+    };
+    const ans = seq(5), shadeNames = ['hollow', 'half-shaded', 'solid'];
+    const permDesc = permType === 0 ? 'All 4 tokens shift 1 cell clockwise around the 2×2 grid each step.'
+      : permType === 1 ? 'All 4 tokens shift 1 cell anticlockwise around the 2×2 grid each step.'
+      : 'Top-left & top-right swap horizontally, and bottom-left & bottom-right swap horizontally each step.';
+    const arrowCell = CELL_NAMES[ans.grid.indexOf(0)], circleCell = CELL_NAMES[ans.grid.indexOf(1)];
+
+    return {
+      arch: '2×2 Grid Multi-Tracker · 4 Elements', shortName: '3. 2×2 Grid Tracker',
+      overview: 'Four tokens permute across a 2×2 matrix while the arrow rotates 90° per step and the circle cycles through 3 shades.',
+      elements: [
+        { id: 'el-0', title: 'Elements 1–2: Cell Permutation (Diamond & Cross)', rule: permDesc, progression: [0, 1, 2, 3, 4, 5].map(function (i) { return CELL_NAMES[seq(i).grid.indexOf(2)].replace('top-', 'T').replace('bottom-', 'B').replace('left', 'L').replace('right', 'R'); }).join(' → ') + ' (Diamond)', elimination: 'Check whether tokens orbit all 4 cells or swap horizontally in pairs, then eliminate misplaced cells.' },
+        { id: 'el-1', title: 'Element 3: Rotating Arrow', rule: 'Moves with the grid AND rotates ' + Math.abs(arrowStep) + '° ' + (arrowStep > 0 ? 'CW' : 'CCW') + ' every frame.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).aRot + '°'; }).join(' → '), elimination: 'In Frame 6 the arrow must be in ' + arrowCell + ' pointing ' + DIR8[ans.aRot / 45] + '.' },
+        { id: 'el-2', title: 'Element 4: 3-State Shaded Circle', rule: 'Cycles hollow → half-shaded → solid (' + (shadeDir > 0 ? 'forward' : 'backward') + ', period 3).', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return shadeNames[seq(i).cShade]; }).join(' → '), elimination: 'Period-3 rule: Frame 6 always has the exact same shading as Frame 3 (' + shadeNames[ans.cShade] + ')!' }
+      ],
+      seq: seq, render: render, key: key, pool: pool,
+      steps: [
+        'Cell Movement: ' + permDesc,
+        'Arrow Rotation: The arrow turns ' + Math.abs(arrowStep) + '° ' + (arrowStep > 0 ? 'CW' : 'CCW') + ' per step → in figure 6 it sits in ' + arrowCell + ' pointing ' + DIR8[ans.aRot / 45] + '.',
+        'Circle Shading: Cycles hollow → half-shaded → solid (' + (shadeDir > 0 ? 'forward' : 'backward') + ') → in figure 6 it sits in ' + circleCell + ' and is ' + shadeNames[ans.cShade] + '.'
+      ]
+    };
+  }
+
+  function aConcentricSatellites() {
+    const polyUp = Math.random() < 0.5, pStep = polyUp ? 1 : -1, p0 = polyUp ? 3 : 8;
+    const ptrStep = pick([45, -45, 90, -90]), ptr0 = pick([0, 45, 90, 135, 180, 225, 270, 315]), core0 = rand(0, 1);
+    const satAStep = pick([45, 90, -45]), satBStep = pick([-45, -90, 135, -135].filter(function (d) { return d !== satAStep; }));
+    const satA0 = pick([0, 90, 180, 270]), satB0 = pick([45, 135, 225, 315]);
+
+    const seq = function (i) { return { sides: p0 + i * pStep, ptr: mod(ptr0 + i * ptrStep, 360), core: ((core0 + i) % 2 === 0) ? 0 : 2, sa: mod(satA0 + i * satAStep, 360), sb: mod(satB0 + i * satBStep, 360) }; };
+    const render = function (st) {
+      let out = '<circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 3" stroke-width="1.3"/>';
+      out += '<g class="el-layer" data-el="el-0"><polygon points="' + polyPts(50, 50, st.sides, 29, 0) + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></g>';
+      const tip = pt(50, 50, 21, -90 + st.ptr).split(' ');
+      out += '<g class="el-layer" data-el="el-1"><line x1="50" y1="50" x2="' + tip[0] + '" y2="' + tip[1] + '" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></g>';
+      const coreSvg = '<circle cx="50" cy="50" r="5.5" fill="' + (st.core === 2 ? 'currentColor' : '#808080') + '" ' + (st.core === 0 ? 'fill-opacity=".15"' : '') + ' stroke="currentColor" stroke-width="2.4"/>';
+      out += '<g class="el-layer" data-el="el-2">' + coreSvg + '</g>';
+      const pA = pt(50, 50, 41, -90 + st.sa).split(' ');
+      out += '<g class="el-layer" data-el="el-3"><circle cx="' + pA[0] + '" cy="' + pA[1] + '" r="5" fill="currentColor"/></g>';
+      const radB = (st.sa === st.sb) ? 35 : 41;
+      const pB = pt(50, 50, radB, -90 + st.sb).split(' ');
+      out += '<g class="el-layer" data-el="el-4"><circle cx="' + pB[0] + '" cy="' + pB[1] + '" r="4.8" fill="none" stroke="currentColor" stroke-width="2.4"/></g>';
+      return svg(out);
+    };
+    const key = function (st) { return st.sides + '|' + st.ptr + '|' + st.core + '|' + st.sa + '|' + st.sb; };
+    const pool = function (ans) {
+      return [
+        { sides: ans.sides, ptr: ans.ptr, core: ans.core === 2 ? 0 : 2, sa: ans.sa, sb: ans.sb },
+        { sides: ans.sides + (polyUp ? -1 : 1), ptr: ans.ptr, core: ans.core, sa: ans.sa, sb: ans.sb },
+        { sides: ans.sides, ptr: mod(ans.ptr + 45, 360), core: ans.core, sa: ans.sa, sb: ans.sb },
+        { sides: ans.sides, ptr: ans.ptr, core: ans.core, sa: mod(ans.sa + 45, 360), sb: ans.sb },
+        { sides: ans.sides, ptr: ans.ptr, core: ans.core, sa: ans.sa, sb: mod(ans.sb + 45, 360) }
+      ];
+    };
+    const ans = seq(5);
+    return {
+      arch: 'Concentric & Satellites · 5 Elements', shortName: '4. Concentric Rig',
+      overview: 'Five concentric layers: a morphing outer polygon, a rotating inner pointer, a blinking core, and two outer ring satellites.',
+      elements: [
+        { id: 'el-0', title: 'Element 1: Outer Polygon Sides', rule: (polyUp ? 'Gains' : 'Loses') + ' 1 side per frame.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).sides + ' sides'; }).join(' → '), elimination: 'Frame 6 must be a ' + SIDE_NAMES[ans.sides] + '.' },
+        { id: 'el-1', title: 'Element 2: Inner Radial Pointer', rule: 'Turns ' + Math.abs(ptrStep) + '° ' + (ptrStep > 0 ? 'CW' : 'CCW') + ' per step.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).ptr + '°'; }).join(' → '), elimination: 'Check pointer direction (' + DIR8[ans.ptr / 45] + ') to eliminate rotated distractors.' },
+        { id: 'el-2', title: 'Element 3: Central Blinking Core', rule: 'Alternates hollow ↔ solid every single frame.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).core === 2 ? 'Solid' : 'Hollow'; }).join(' → '), elimination: 'Instant 1-second check: Frame 5 core is ' + (seq(4).core === 2 ? 'Solid' : 'Hollow') + ', so Frame 6 must be ' + (ans.core === 2 ? 'Solid' : 'Hollow') + '.' },
+        { id: 'el-3', title: 'Elements 4 & 5: Solid & Hollow Satellites', rule: 'Solid dot moves ' + Math.abs(satAStep) + '° ' + (satAStep > 0 ? 'CW' : 'CCW') + '; hollow ring moves ' + Math.abs(satBStep) + '° ' + (satBStep > 0 ? 'CW' : 'CCW') + '.', progression: 'Solid: ' + DIR8[ans.sa / 45] + ' | Hollow: ' + DIR8[ans.sb / 45], elimination: 'Track the solid satellite first (' + DIR8[ans.sa / 45] + '), then confirm the hollow satellite (' + DIR8[ans.sb / 45] + ').' }
+      ],
+      seq: seq, render: render, key: key, pool: pool,
+      steps: [
+        'Outer Polygon (Element 1): ' + (polyUp ? 'Gains' : 'Loses') + ' 1 side per step → ' + SIDE_NAMES[ans.sides] + '.',
+        'Inner Pointer & Core (Elements 2 & 3): Pointer turns ' + Math.abs(ptrStep) + '° ' + (ptrStep > 0 ? 'CW' : 'CCW') + ' to ' + DIR8[ans.ptr / 45] + '; center core alternates to ' + (ans.core === 2 ? 'solid' : 'hollow') + '.',
+        'Dual Satellites (Elements 4 & 5): Solid dot orbits ' + Math.abs(satAStep) + '° ' + (satAStep > 0 ? 'CW' : 'CCW') + ' (' + DIR8[ans.sa / 45] + '); hollow ring orbits ' + Math.abs(satBStep) + '° ' + (satBStep > 0 ? 'CW' : 'CCW') + ' (' + DIR8[ans.sb / 45] + ').'
+      ]
+    };
+  }
+
+  function aConveyorBelt() {
+    const shiftDir = Math.random() < 0.5 ? 1 : -1;
+    const toks = shuffle(['circle', 'square', 'triangle', 'diamond', 'plus']).slice(0, 4);
+    const initFills = shuffle([2, 0, 0, 2]), mutTok = rand(0, 3), barStep = pick([1, -1]), bar0 = rand(1, 4);
+
+    const seq = function (i) {
+      const row = [0, 1, 2, 3].map(function (s) {
+        const tIdx = mod(s - i * shiftDir, 4);
+        let f = initFills[tIdx];
+        if (tIdx === mutTok && (i % 2 === 1)) f = (f === 2 ? 0 : 2);
+        return { kind: toks[tIdx], fill: f, tIdx: tIdx };
+      });
+      return { row: row, bar: mod((bar0 - 1) + i * barStep, 4) + 1 };
+    };
+    const render = function (st) {
+      let barSvg = '<rect x="14" y="16" width="72" height="14" rx="4" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6"/>';
+      for (let b = 0; b < 4; b++) {
+        const bx = 18 + b * 17;
+        barSvg += b < st.bar
+          ? '<rect x="' + bx + '" y="19" width="13" height="8" rx="2" fill="currentColor"/>'
+          : '<rect x="' + bx + '" y="19" width="13" height="8" rx="2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.2"/>';
+      }
+      let out = '<g class="el-layer" data-el="el-2">' + barSvg + '</g>';
+      out += '<line x1="8" y1="45" x2="92" y2="45" stroke="currentColor" stroke-opacity=".35" stroke-width="1.8"/>' +
+             '<line x1="8" y1="77" x2="92" y2="77" stroke="currentColor" stroke-opacity=".35" stroke-width="1.8"/>';
+      const XS = [18, 39.3, 60.7, 82];
+      for (let s = 0; s < 4; s++) {
+        const item = st.row[s], elId = (item.tIdx === mutTok) ? 'el-1' : 'el-0';
+        out += '<g class="el-layer" data-el="' + elId + '">' + drawToken(item.kind, XS[s], 61, 7.8, item.fill, 0) + '</g>';
+      }
+      return svg(out);
+    };
+    const key = function (st) { return st.row.map(function (x) { return x.kind + ':' + x.fill; }).join(',') + '|' + st.bar; };
+    const pool = function (ans) {
+      const cands = [];
+      cands.push({ row: ans.row.map(function (x) { return Object.assign({}, x); }), bar: mod(ans.bar, 4) + 1 });
+      cands.push({ row: ans.row.map(function (x) { return Object.assign({}, x); }), bar: mod(ans.bar - 2, 4) + 1 });
+      const r2 = ans.row.map(function (x) { const copy = Object.assign({}, x); if (copy.tIdx === mutTok) copy.fill = (copy.fill === 2 ? 0 : 2); return copy; });
+      cands.push({ row: r2, bar: ans.bar });
+      cands.push({ row: seq(4).row, bar: ans.bar });
+      const r4 = ans.row.map(function (x) { return Object.assign({}, x); });
+      const tmp = r4[1]; r4[1] = r4[2]; r4[2] = tmp;
+      cands.push({ row: r4, bar: ans.bar });
+      return cands;
+    };
+    const ans = seq(5), mutSlot = ans.row.findIndex(function (x) { return x.tIdx === mutTok; }) + 1;
+    const mutState = ans.row[mutSlot - 1].fill === 2 ? 'solid' : 'hollow';
+    return {
+      arch: 'Conveyor & Indicator · 5 Elements', shortName: '5. Conveyor Belt',
+      overview: 'Four tokens slide along a wrap-around rail while one mutator token flips shading every step beneath a 4-block gauge.',
+      elements: [
+        { id: 'el-0', title: 'Elements 1–3: Wrap-Around Conveyor Shift', rule: 'All 4 tokens slide 1 slot ' + (shiftDir > 0 ? 'right' : 'left') + ' per step, wrapping from end to start.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).row.map(function (x) { return x.kind[0].toUpperCase(); }).join(''); }).join(' → '), elimination: 'Look at the rightmost (or leftmost) token in Frame 5—it wraps around to the opposite end in Frame 6.' },
+        { id: 'el-1', title: 'Element 4: Mutator Token (' + toks[mutTok] + ')', rule: 'The ' + toks[mutTok] + ' toggles hollow ↔ solid every single frame as it travels.', progression: [0, 1, 2, 3, 4, 5].map(function (i) { const found = seq(i).row.filter(function (x) { return x.tIdx === mutTok; })[0]; return found.fill === 2 ? 'Solid' : 'Hollow'; }).join(' → '), elimination: 'In Frame 6 the ' + toks[mutTok] + ' sits in slot ' + mutSlot + ' and must be ' + mutState + '.' },
+        { id: 'el-2', title: 'Element 5: Top 4-Block Gauge', rule: 'Active filled blocks step ' + (barStep > 0 ? '+1' : '-1') + ' (wrapping between 1 and 4).', progression: [0, 1, 2, 3, 4, 5].map(function (i) { return seq(i).bar + '/4'; }).join(' → '), elimination: 'Count the top blocks first: Frame 6 must display ' + ans.bar + ' filled block' + (ans.bar > 1 ? 's' : '') + '.' }
+      ],
+      seq: seq, render: render, key: key, pool: pool,
+      steps: [
+        'Conveyor Shift (4 tokens): All 4 tokens shift 1 slot ' + (shiftDir > 0 ? 'right' : 'left') + ' per step, wrapping around the ends.',
+        'Alternating Token: The ' + toks[mutTok] + ' toggles between hollow and solid every step → in figure 6 it sits in slot ' + mutSlot + ' and is ' + mutState + '.',
+        'Top Gauge (5th element): Active blocks cycle ' + (barStep > 0 ? '+1' : '-1') + ' (wrapping 1–4) → ' + [0, 1, 2, 3, 4].map(function (i) { return seq(i).bar; }).join(', ') + ' → ' + ans.bar + ' blocks.'
+      ]
+    };
+  }
+
+  const ARCHS = [aQuadrantMatrix, aClockOrbit, aGridTracker, aConcentricSatellites, aConveyorBelt];
+
+  function buildSeqQuestion(gen) {
+    for (let attempt = 0; attempt < 25; attempt++) {
+      const def = gen();
+      const shown = [0, 1, 2, 3, 4].map(function (i) { return def.render(def.seq(i)); });
+      const ans = def.seq(5);
+      const used = {}; used[def.key(ans)] = 1;
+      const cand = shuffle(def.pool(ans)).filter(function (s) {
+        const k = def.key(s);
+        if (used[k]) return false;
+        used[k] = 1;
+        return true;
+      });
+      if (cand.length < 3) continue;
+      const opts = [{ svg: def.render(ans), ok: true }].concat(cand.slice(0, 3).map(function (s) { return { svg: def.render(s), ok: false }; }));
+      const order = shuffle(opts);
+      return { kind: 'sequence', pace: 40, arch: def.arch, targetHtml: 'Find the 6th figure', targetText: 'Find the 6th figure', shown: shown, options: order, correct: order.findIndex(function (o) { return o.ok; }), steps: def.steps };
+    }
+    throw new Error('could not build sequence question');
+  }
+
+  /* =========================================================================
+     PART 3: DIFFICULT LATIN SQUARES (5x5 & 6x6 Unique-Solution Logic Grids)
+     ========================================================================= */
+  function makeCompleteLatin(n) {
+    // Generate a random valid Latin square via cyclic base + row/col/symbol permutations + random 2x2 rectangle swaps
+    const g = [];
+    for (let r = 0; r < n; r++) {
+      const row = [];
+      for (let c = 0; c < n; c++) row.push(((r + c) % n) + 1);
+      g.push(row);
+    }
+    const rowPerm = shuffle([...Array(n).keys()]);
+    const colPerm = shuffle([...Array(n).keys()]);
+    const symPerm = shuffle([1, 2, 3, 4, 5, 6].slice(0, n));
+    const out = [];
+    for (let r = 0; r < n; r++) {
+      const row = [];
+      for (let c = 0; c < n; c++) row.push(symPerm[g[rowPerm[r]][colPerm[c]] - 1]);
+      out.push(row);
+    }
+    // Isotopy / intercalate mixing for non-cyclic structure
+    for (let k = 0; k < 25; k++) {
+      const r1 = rand(0, n - 1), r2 = rand(0, n - 1);
+      if (r1 === r2) continue;
+      const c1 = rand(0, n - 1);
+      const a = out[r1][c1], b = out[r2][c1];
+      const c2 = out[r1].indexOf(b);
+      if (c2 >= 0 && out[r2][c2] === a) {
+        out[r1][c1] = b; out[r2][c1] = a;
+        out[r1][c2] = a; out[r2][c2] = b;
+      }
+    }
+    return out;
+  }
+
+  // Deterministic logical solver (Naked Singles + Hidden Singles + Naked Pairs) that records deduction steps
+  function logicalSolveLatin(grid, n) {
+    const b = grid.map(function (r) { return r.slice(); });
+    const cands = Array.from({ length: n }, function () {
+      return Array.from({ length: n }, function () { return new Set(); });
+    });
+
+    function initCands() {
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          cands[r][c].clear();
+          if (b[r][c] === 0) {
+            for (let v = 1; v <= n; v++) cands[r][c].add(v);
+          }
+        }
+      }
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const val = b[r][c];
+          if (val !== 0) {
+            for (let k = 0; k < n; k++) {
+              cands[r][k].delete(val);
+              cands[k][c].delete(val);
+            }
+          }
+        }
+      }
+    }
+
+    function place(r, c, v, reason) {
+      b[r][c] = v;
+      cands[r][c].clear();
+      for (let k = 0; k < n; k++) {
+        cands[r][k].delete(v);
+        cands[k][c].delete(v);
+      }
+      steps.push({ r: r, c: c, v: v, text: reason });
+    }
+
+    initCands();
+    const steps = [];
+    let usedPair = false;
+    let guard = 0;
+
+    while (guard++ < n * n + 10) {
+      let progressed = false;
+
+      // 1. Naked single
+      for (let r = 0; r < n && !progressed; r++) {
+        for (let c = 0; c < n && !progressed; c++) {
+          if (b[r][c] === 0 && cands[r][c].size === 1) {
+            const v = Array.from(cands[r][c])[0];
+            place(r, c, v, 'R' + (r + 1) + 'C' + (c + 1) + ' = ' + v + ' (only candidate left after checking Row ' + (r + 1) + ' & Col ' + (c + 1) + ').');
+            progressed = true;
+          }
+        }
+      }
+      if (progressed) continue;
+
+      // 2. Hidden single in row
+      for (let r = 0; r < n && !progressed; r++) {
+        for (let v = 1; v <= n && !progressed; v++) {
+          if (b[r].indexOf(v) >= 0) continue;
+          const cols = [];
+          for (let c = 0; c < n; c++) if (b[r][c] === 0 && cands[r][c].has(v)) cols.push(c);
+          if (cols.length === 1) {
+            place(r, cols[0], v, 'In Row ' + (r + 1) + ', ' + v + ' can only go in Col ' + (cols[0] + 1) + ' (blocked in other empty cells).');
+            progressed = true;
+          }
+        }
+      }
+      if (progressed) continue;
+
+      // 3. Hidden single in col
+      for (let c = 0; c < n && !progressed; c++) {
+        for (let v = 1; v <= n && !progressed; v++) {
+          let has = false;
+          for (let r = 0; r < n; r++) if (b[r][c] === v) has = true;
+          if (has) continue;
+          const rows = [];
+          for (let r = 0; r < n; r++) if (b[r][c] === 0 && cands[r][c].has(v)) rows.push(r);
+          if (rows.length === 1) {
+            place(rows[0], c, v, 'In Col ' + (c + 1) + ', ' + v + ' can only go in Row ' + (rows[0] + 1) + ' (cross-hatching).');
+            progressed = true;
+          }
+        }
+      }
+      if (progressed) continue;
+
+      // 4. Naked pairs in rows & cols
+      for (let r = 0; r < n && !progressed; r++) {
+        const map = {};
+        for (let c = 0; c < n; c++) {
+          if (b[r][c] === 0 && cands[r][c].size === 2) {
+            const k = Array.from(cands[r][c]).sort().join(',');
+            (map[k] = map[k] || []).push(c);
+          }
+        }
+        Object.keys(map).forEach(function (k) {
+          if (map[k].length === 2) {
+            const pair = k.split(',').map(Number);
+            for (let c = 0; c < n; c++) {
+              if (b[r][c] === 0 && map[k].indexOf(c) < 0) {
+                const s0 = cands[r][c].size;
+                cands[r][c].delete(pair[0]);
+                cands[r][c].delete(pair[1]);
+                if (cands[r][c].size < s0) { progressed = true; usedPair = true; }
+              }
+            }
+          }
+        });
+      }
+      for (let c = 0; c < n && !progressed; c++) {
+        const map = {};
+        for (let r = 0; r < n; r++) {
+          if (b[r][c] === 0 && cands[r][c].size === 2) {
+            const k = Array.from(cands[r][c]).sort().join(',');
+            (map[k] = map[k] || []).push(r);
+          }
+        }
+        Object.keys(map).forEach(function (k) {
+          if (map[k].length === 2) {
+            const pair = k.split(',').map(Number);
+            for (let r = 0; r < n; r++) {
+              if (b[r][c] === 0 && map[k].indexOf(r) < 0) {
+                const s0 = cands[r][c].size;
+                cands[r][c].delete(pair[0]);
+                cands[r][c].delete(pair[1]);
+                if (cands[r][c].size < s0) { progressed = true; usedPair = true; }
+              }
+            }
+          }
+        });
+      }
+      if (!progressed) break;
+    }
+
+    let solved = true;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (b[r][c] === 0) solved = false;
+    return { solved: solved, steps: steps, usedPair: usedPair };
+  }
+
+  function buildLatinQuestion(forceSize, requirePair) {
+    const n = forceSize || (Math.random() < 0.55 ? 5 : 6);
+    const minEmpty = n === 5 ? 11 : 17;
+    const minSteps = n === 5 ? 3 : 4;
+
+    for (let attempt = 0; attempt < 35; attempt++) {
+      const sol = makeCompleteLatin(n);
+      const puzzle = sol.map(function (r) { return r.slice(); });
+      const coords = shuffle([...Array(n * n).keys()]);
+      let removed = 0;
+      const targetRemove = n === 5 ? rand(13, 16) : rand(19, 23);
+
+      for (let i = 0; i < coords.length && removed < targetRemove; i++) {
+        const idx = coords[i], r = Math.floor(idx / n), c = idx % n;
+        const backup = puzzle[r][c];
+        puzzle[r][c] = 0;
+        const res = logicalSolveLatin(puzzle, n);
+        if (res.solved) {
+          removed++;
+        } else {
+          puzzle[r][c] = backup;
+        }
+      }
+
+      if (removed < minEmpty) continue;
+      const finalSolve = logicalSolveLatin(puzzle, n);
+      if (!finalSolve.solved || finalSolve.steps.length < minSteps) continue;
+      if (requirePair && !finalSolve.usedPair && attempt < 25) continue;
+
+      // Pick a target cell '?' that is solved late in the deduction chain (not a trivial step 1 naked single!)
+      const latePool = finalSolve.steps.slice(Math.max(1, Math.floor(finalSolve.steps.length * 0.45)));
+      let chosenStep = null;
+      for (let k = latePool.length - 1; k >= 0; k--) {
+        const st = latePool[k];
+        // Ensure target row & col both have >= 2 empties initially
+        let rowEmpties = 0, colEmpties = 0;
+        for (let x = 0; x < n; x++) {
+          if (puzzle[st.r][x] === 0) rowEmpties++;
+          if (puzzle[x][st.c] === 0) colEmpties++;
+        }
+        if (rowEmpties >= 2 && colEmpties >= 2) { chosenStep = st; break; }
+      }
+      if (!chosenStep) chosenStep = finalSolve.steps[finalSolve.steps.length - 1];
+
+      const tr = chosenStep.r, tc = chosenStep.c;
+      const targetIdx = finalSolve.steps.indexOf(chosenStep);
+      // Keep the concise chain up to the target cell (max 4 most relevant steps ending at target)
+      const chain = finalSolve.steps.slice(Math.max(0, targetIdx - 3), targetIdx + 1);
+      const archLabel = n === 6 ? '6×6 Expert Latin Square' : (finalSolve.usedPair ? '5×5 Pair-Chain Latin' : '5×5 Multi-Chain Latin');
+
+      return {
+        kind: 'latin',
+        pace: 40,
+        n: n,
+        puzzle: puzzle,
+        solution: sol,
+        target: { r: tr, c: tc },
+        answer: sol[tr][tc],
+        arch: archLabel,
+        targetHtml: 'Find cell R' + (tr + 1) + 'C' + (tc + 1) + ' (?)',
+        targetText: 'Find cell R' + (tr + 1) + 'C' + (tc + 1),
+        steps: chain.map(function (s) { return s.text; }),
+        stepCoords: chain.map(function (s) { return { r: s.r, c: s.c, v: s.v }; })
+      };
+    }
+    // Fallback guaranteed puzzle
+    return buildLatinQuestion(5, false);
+  }
+
+  function renderLatinGrid(container, puzzle, n, target, crossCell, hlCell) {
+    let html = '<div class="lat-grid" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const v = puzzle[r][c];
+        const isTarget = r === target.r && c === target.c;
+        const isCross = crossCell && (r === crossCell.r || c === crossCell.c) && !(r === crossCell.r && c === crossCell.c);
+        const isHl = hlCell && r === hlCell.r && c === hlCell.c;
+        let cls = 'lat-cell ';
+        if (isTarget) cls += 'lat-target';
+        else if (v !== 0) cls += 'lat-given';
+        else cls += 'lat-empty';
+        if (isCross && !isTarget) cls += ' lat-cross';
+        if (isHl) cls += ' lat-hl';
+        const txt = isTarget ? '?' : (v !== 0 ? v : '·');
+        html += '<button type="button" data-r="' + r + '" data-c="' + c + '" class="' + cls + '" aria-label="Row ' + (r + 1) + ' Col ' + (c + 1) + ' ' + (isTarget ? 'target' : v || 'empty') + '">' + txt + '</button>';
+      }
+    }
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  /* =========================================================================
+     PART 4: UNIFIED STATS, VOICE, THEME & SESSION CONTROLLER
+     ========================================================================= */
+  const TOTAL = 20;
+  const MODES = {
+    math: {
+      badge: 'Mental Math Arena · 20 Questions · 40s Pace',
+      title: 'Zero-Scratch-Paper Mental Math',
+      desc: '<span class="font-bold text-indigo-700">Math Sprint:</span> 10 four-variable linear challenges and 10 monic quadratics. Target 40 seconds per question.',
+      start: 'Start 20-Math Sprint ↵',
+      label: 'Math 20-Q Sprint',
+      paceText: 'Live pacing · 40s/question'
+    },
+    sequence: {
+      badge: 'Visual Reasoning · 20 Sequences · 40s Pace',
+      title: 'Composite Figure Sequence Arena',
+      desc: '<span class="font-bold text-indigo-700">Sequence Sprint:</span> 20 multi-element visual sequences (4–5 layers per frame) with near-miss distractors. Target 40 seconds per question.',
+      start: 'Start 20-Sequence Sprint ↵',
+      label: 'Sequence 20-Q Sprint',
+      paceText: 'Live pacing · 40s/question'
+    },
+    latin: {
+      badge: 'Logic Grids · 20 Difficult Latin Squares · 40s Pace',
+      title: 'Difficult 5×5 & 6×6 Latin Squares',
+      desc: '<span class="font-bold text-indigo-700">Latin Sprint:</span> 20 unique-solution 5×5 and 6×6 grids requiring cross-hatching, hidden singles, and pair elimination. Target 40 seconds per question.',
+      start: 'Start 20-Latin Sprint ↵',
+      label: 'Latin 20-Q Sprint',
+      paceText: 'Live pacing · 40s/question'
+    },
+    mixed: {
+      badge: 'Combined Arena · Math + Sequence + Latin',
+      title: 'Unified Quantitative & Logic Arena',
+      desc: '<span class="font-bold text-indigo-700">Combined Sprint:</span> 7 mental math + 7 figure sequences + 6 difficult Latin squares, shuffled together at a 40s/question pace.',
+      start: 'Start Combined Sprint ↵',
+      label: 'Combined 20-Q Sprint',
+      paceText: 'Live pacing · 40s/question'
+    }
+  };
+
+  const LIN_TIPS = ['Tip: Read the target first. Most sets never need all four unknowns.', 'Tip: Look for two equations that differ in one sign or one term.', 'Tip: Treat the decoy equations as noise until a shortcut fails.'];
+  const QUAD_TIPS = ['Tip: Check whether the question asks for the larger or the smaller root.', 'Tip: Sum and product of roots beat the quadratic formula.', 'Tip: Flip the signs of the factor constants to get the roots.'];
+  const SEQ_TIPS = [
+    'Tip: Pick the easiest element (e.g., tally pips or outer sides) to cut 2 distractors immediately.',
+    'Tip: Distractors are near-misses—always verify rotation, position, shading, and count.',
+    'Tip: Track alternating fills (hollow vs. solid) from frame 1 → 3 → 5 to predict frame 6.'
+  ];
+  const LAT_TIPS = [
+    'Tip: Tap any cell on the grid to highlight its row & column crosshair.',
+    'Tip: Scan the digit that appears most often on the board to spot hidden singles fast.',
+    'Tip: Never guess—if a cell has 2 candidates, check another row or column to break the tie.'
+  ];
+
+  const KEY = 'run-combined-trainer-v2';
+  function defaults() {
+    return {
+      lastDay: '', streak: 0, today: '', todayCount: 0,
+      bestAvg: { math: null, sequence: null, latin: null, mixed: null },
+      linOk: 0, linN: 0, quadOk: 0, quadN: 0, seqOk: 0, seqN: 0, latOk: 0, latN: 0
+    };
+  }
+  function loadStats() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && typeof s === 'object') {
+        const d = defaults();
+        const merged = Object.assign(d, s);
+        merged.bestAvg = Object.assign({ math: null, sequence: null, latin: null, mixed: null }, s.bestAvg || {});
+        return merged;
+      }
+    } catch (e) {}
+    return defaults();
+  }
+  let stats = loadStats();
+  function saveStats() { try { localStorage.setItem(KEY, JSON.stringify(stats)); } catch (e) {} }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function touchDay() {
+    const t = dayKey(new Date());
+    if (stats.today !== t) { stats.today = t; stats.todayCount = 0; }
+    if (stats.lastDay !== t) {
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      stats.streak = stats.lastDay === dayKey(y) ? stats.streak + 1 : 1;
+      stats.lastDay = t;
+    }
+  }
+  function pct(ok, n) { return n ? Math.round(100 * ok / n) + '%' : '--'; }
+
+  /* Voice assistant */
+  const VKEY = 'dmat-speed-trainer-voice', VNAME = 'dmat-speed-trainer-voice-name';
+  const synth = window.speechSynthesis || null;
+  let voiceOn = true, voices = [], chosen = null;
+  try { voiceOn = localStorage.getItem(VKEY) !== 'off'; } catch (e) {}
+  const PREFER = /samantha|ava|allison|susan|karen|moira|tessa|serena|aria|jenny|zira|google us english|google uk english female|female/i;
+  function loadVoices() {
+    if (!synth) return;
+    voices = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+    let saved = null; try { saved = localStorage.getItem(VNAME); } catch (e) {}
+    chosen = voices.filter(function (v) { return v.name === saved; })[0] || voices.filter(function (v) { return PREFER.test(v.name); })[0] || voices[0] || null;
+    const sel = $('voice-select');
+    sel.innerHTML = voices.map(function (v) { return '<option value="' + v.name.replace(/"/g, '') + '">' + v.name.replace(/</g, '') + '</option>'; }).join('');
+    if (chosen) sel.value = chosen.name;
+    sel.hidden = !voices.length;
+  }
+  function renderVoiceBtn() {
+    const b = $('btn-voice');
+    if (!synth) { b.hidden = true; $('voice-select').hidden = true; return; }
+    b.textContent = voiceOn ? '🔊 Voice: On' : '🔇 Voice: Off';
+    b.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+  }
+  function stopVoice() { if (synth) { try { synth.cancel(); } catch (e) {} } }
+  function speakable(t) {
+    return String(t)
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&gt;/g, ' greater than ').replace(/&lt;/g, ' less than ').replace(/&amp;/g, ' and ')
+      .replace(/√/g, ' square root of ')
+      .replace(/([A-Za-zαβ])²/g, '$1 squared').replace(/²/g, ' squared')
+      .replace(/α/g, ' alpha ').replace(/β/g, ' beta ')
+      .replace(/−/g, ' minus ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ')
+      .replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/\//g, ' over ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function speak(text) {
+    if (!synth || !voiceOn) return;
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(speakable(text));
+      u.lang = 'en-US'; u.rate = 0.95; u.pitch = 1.05;
+      if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
+      synth.speak(u);
+    } catch (e) {}
+  }
+  if (synth) { loadVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices); }
+  renderVoiceBtn();
+
+  /* Session state */
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const state = { mode: 'mixed', phase: 'idle', queue: [], idx: 0, q: null, qStart: 0, sumPrev: 0, targetSumPrev: 0, results: [], tick: null, latCross: null };
+  const input = $('answer-input');
+  const small = window.matchMedia && window.matchMedia('(max-width: 639px)').matches;
+  input.setAttribute('inputmode', small ? 'none' : 'numeric');
+
+  function setScreen(n) {
+    $('screen-start').hidden = n !== 'start';
+    $('screen-lessons').hidden = n !== 'lessons';
+    $('screen-drill').hidden = n !== 'drill';
+    $('screen-summary').hidden = n !== 'summary';
+  }
+  function lockModes(locked) { $('header-mode-switch').classList.toggle('modes-locked', locked); }
+
+  function renderHome() {
+    const t = dayKey(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+    const st = (stats.lastDay === t || stats.lastDay === dayKey(y)) ? stats.streak : 0;
+    $('home-streak').textContent = st + (st === 1 ? ' day' : ' days');
+    $('home-today-count').textContent = (stats.today === t ? stats.todayCount : 0) + ' Qs';
+    const best = stats.bestAvg[state.mode];
+    $('home-best-avg').textContent = best === null || best === undefined ? '--' : best.toFixed(1) + 's';
+    const mathOk = stats.linOk + stats.quadOk, mathN = stats.linN + stats.quadN;
+    $('home-mastery').textContent = pct(mathOk, mathN) + ' · ' + pct(stats.seqOk, stats.seqN) + ' · ' + pct(stats.latOk, stats.latN);
+  }
+
+  function applyMode(m) {
+    if (m) state.mode = m;
+    const cfg = MODES[state.mode];
+    $('home-badge').textContent = cfg.badge;
+    $('home-title').textContent = cfg.title;
+    $('mode-description').innerHTML = cfg.desc;
+    $('btn-start-session').textContent = cfg.start;
+    document.querySelectorAll('.mode-pill').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.dataset.mode === state.mode ? 'true' : 'false');
+    });
+    renderHome();
+  }
+
+  function goHome() {
+    stopVoice();
+    if (state.tick) { clearInterval(state.tick); state.tick = null; }
+    state.phase = 'idle';
+    lockModes(false);
+    renderHome();
+    setScreen('start');
+  }
+
+  function buildQueue() {
+    if (state.mode === 'math') {
+      const l = shuffle(LIN), q = shuffle(QUAD), out = [];
+      for (let i = 0; i < 10; i++) out.push(function () { return l[i % l.length](); }, function () { return q[i % q.length](); });
+      return shuffle(out);
+    }
+    if (state.mode === 'sequence') {
+      let seqs = [];
+      while (seqs.length < 20) seqs = seqs.concat(shuffle(ARCHS));
+      return seqs.slice(0, 20).map(function (gen) { return function () { return buildSeqQuestion(gen); }; });
+    }
+    if (state.mode === 'latin') {
+      const out = [];
+      for (let i = 0; i < 20; i++) {
+        (function (sz, rp) { out.push(function () { return buildLatinQuestion(sz, rp); }); })(i % 2 === 0 ? 5 : 6, i % 3 === 0);
+      }
+      return shuffle(out);
+    }
+    // Mixed: 7 Math (4 Lin + 3 Quad) + 7 Sequence + 6 Latin = 20
+    const l = shuffle(LIN), q = shuffle(QUAD), s = shuffle(ARCHS).concat(shuffle(ARCHS));
+    const out = [];
+    for (let i = 0; i < 4; i++) out.push(function () { return l[i](); });
+    for (let i = 0; i < 3; i++) out.push(function () { return q[i](); });
+    for (let j = 0; j < 7; j++) (function (gen) { out.push(function () { return buildSeqQuestion(gen); }); })(s[j]);
+    for (let k = 0; k < 6; k++) (function (sz) { out.push(function () { return buildLatinQuestion(sz, k % 2 === 0); }); })(k % 2 === 0 ? 5 : 6);
+    return shuffle(out);
+  }
+
+  function startSession() {
+    stopVoice();
+    state.queue = buildQueue();
+    state.idx = 0; state.results = []; state.sumPrev = 0; state.targetSumPrev = 0;
+    lockModes(true);
+    setScreen('drill');
+    if (state.tick) clearInterval(state.tick);
+    state.tick = setInterval(tickUI, 100);
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const q = state.queue[state.idx]();
+    state.q = q;
+    state.phase = 'asking';
+    state.qStart = performance.now();
+    state.latCross = q.kind === 'latin' ? q.target : null;
+
+    $('pace-header-label').textContent = MODES[state.mode].paceText;
+    $('target-label').textContent = q.kind === 'linear' || q.kind === 'quad' ? 'Target Check:' : 'Task:';
+    $('target-prompt').innerHTML = q.targetHtml;
+    $('badge-archetype').textContent = q.arch;
+    $('badge-archetype').className = 'text-xs font-bold px-2.5 py-1 rounded-lg border ' +
+      (q.kind === 'linear' ? 'badge-lin' : q.kind === 'quad' ? 'badge-quad' : q.kind === 'sequence' ? 'badge-seq' : 'badge-lat');
+    $('display-progress').textContent = (state.idx + 1) + ' / ' + TOTAL;
+    $('feedback-panel').hidden = true;
+
+    $('math-stage').hidden = true;
+    $('seq-stage').hidden = true;
+    $('latin-stage').hidden = true;
+
+    if (q.kind === 'sequence') {
+      $('seq-stage').hidden = false;
+      $('figure-row').innerHTML = q.shown.map(function (s, i) {
+        return '<div class="fig-cell rounded-xl border border-slate-200 bg-slate-50"><span class="num">' + (i + 1) + '</span>' + s + '</div>';
+      }).join('') + '<div class="fig-cell ask rounded-xl border-2 border-slate-300 text-indigo-600" aria-label="Sixth figure, unknown">?</div>';
+      $('option-row').innerHTML = q.options.map(function (o, i) {
+        return '<button type="button" data-i="' + i + '" aria-label="Option ' + LETTERS[i] + '" class="opt rounded-2xl border-2 border-slate-200 bg-white p-2 cursor-pointer" style="aspect-ratio:1/1"><span class="letter">' + LETTERS[i] + '</span>' + o.svg + '</button>';
+      }).join('');
+      $('footer-tip').textContent = pick(SEQ_TIPS);
+    } else if (q.kind === 'latin') {
+      $('latin-stage').hidden = false;
+      renderLatinGrid($('latin-grid'), q.puzzle, q.n, q.target, state.latCross, null);
+      $('latin-prompt-label').textContent = 'Select value for R' + (q.target.r + 1) + 'C' + (q.target.c + 1) + ' (keys 1–' + q.n + ')';
+      let btns = '';
+      for (let v = 1; v <= q.n; v++) {
+        btns += '<button type="button" data-val="' + v + '" class="lat-btn bg-white border-slate-200 text-slate-900">' + v + '</button>';
+      }
+      $('latin-options').innerHTML = btns;
+      $('footer-tip').textContent = pick(LAT_TIPS);
+    } else {
+      $('math-stage').hidden = false;
+      $('input-prefix').textContent = q.prefix;
+      $('problem-display').innerHTML = q.html;
+      $('btn-submit-answer').textContent = 'Submit ↵';
+      input.value = '';
+      input.readOnly = false;
+      $('footer-tip').textContent = pick(q.kind === 'linear' ? LIN_TIPS : QUAD_TIPS);
+      input.focus({ preventScroll: true });
+    }
+    tickUI();
+  }
+
+  function tickUI() {
+    if (state.phase !== 'asking') return;
+    const q = state.q, pace = q ? q.pace : 40;
+    const warn = Math.round(pace * 1.45);
+    const e = (performance.now() - state.qStart) / 1000;
+    const el = $('display-q-timer');
+    el.textContent = e.toFixed(1) + 's';
+    el.className = 'text-lg sm:text-xl font-extrabold font-mono mt-0.5 ' + (e > warn ? 't-bad' : e > pace ? 't-warn' : 't-ok');
+
+    const elapsed = state.sumPrev + e, target = state.targetSumPrev + pace;
+    $('display-total-timer').textContent = elapsed.toFixed(1) + 's';
+    $('pace-bar').style.width = Math.min(100, elapsed / target * 100) + '%';
+    $('pace-elapsed').textContent = elapsed.toFixed(1) + 's elapsed';
+    $('pace-target').textContent = target + 's pacing target';
+    $('pace-status').textContent = elapsed <= target ? 'On / ahead of pace' : 'Behind pace';
+    $('pace-status').className = 'text-xs font-bold ' + (elapsed <= target ? 'text-emerald-700' : 'text-rose-700');
+  }
+
+  function flash(cls) {
+    const card = $('problem-card');
+    card.classList.remove('flash-ok', 'flash-bad', 'shake'); void card.offsetWidth; card.classList.add(cls);
+    setTimeout(function () { card.classList.remove(cls); }, 750);
+  }
+
+  function submitMath() {
+    if (state.phase === 'answered') { nextQuestion(); return; }
+    if (state.phase !== 'asking' || (state.q.kind !== 'linear' && state.q.kind !== 'quad')) return;
+    const raw = input.value.replace(/−/g, '-').trim();
+    if (!/^-?\d+$/.test(raw)) { flash('shake'); return; }
+    const user = parseInt(raw, 10), q = state.q, t = (performance.now() - state.qStart) / 1000;
+    const ok = user === q.answer;
+    state.phase = 'answered'; state.sumPrev += t; state.targetSumPrev += q.pace; input.readOnly = true;
+
+    state.results.push({ kind: q.kind, pace: q.pace, arch: q.arch, target: q.targetText, ok: ok, user: user, ans: q.answer, time: t });
+    touchDay();
+    if (ok) stats.todayCount += 1;
+    if (q.kind === 'linear') { stats.linN += 1; if (ok) stats.linOk += 1; } else { stats.quadN += 1; if (ok) stats.quadOk += 1; }
+    saveStats();
+
+    $('display-q-timer').textContent = t.toFixed(1) + 's';
+    $('display-total-timer').textContent = state.sumPrev.toFixed(1) + 's';
+
+    const fb = $('feedback-panel');
+    fb.className = 'mt-5 rounded-xl p-4 sm:p-5 border ' + (ok ? 'fb-ok' : 'fb-bad');
+    $('feedback-headline').textContent = ok ? '✓ Correct · ' + t.toFixed(1) + 's' : '✗ Not quite · the answer is ' + M(q.answer);
+    let sub;
+    if (ok) sub = t <= 40 ? 'Elite pace. Under the 40s mark.' : t <= 58 ? 'On target. Inside the 58s window.' : 'Right answer, but over the 58s target. Look for the shortcut below.';
+    else if (user === -q.answer && q.answer !== 0) sub = 'Right size, wrong sign. Re-check signs before you press Enter.';
+    else sub = 'You entered ' + M(user) + '. Target was: ' + q.targetText + '.';
+    $('feedback-subtext').textContent = sub;
+    $('feedback-steps').innerHTML = '<div class="font-bold uppercase text-[11px] tracking-wider opacity-70">Mental shortcut</div>' +
+      q.steps.map(function (s, i) { return '<div class="flex gap-2"><span class="step-n">' + (i + 1) + '</span><span class="min-w-0">' + s + '</span></div>'; }).join('');
+    const last = state.idx + 1 >= TOTAL;
+    $('btn-next-question').textContent = last ? 'See Results ↵' : 'Next ↵';
+    $('btn-submit-answer').textContent = last ? 'Results ↵' : 'Next ↵';
+    fb.hidden = false;
+    if (!ok) speak('Not quite. The answer is ' + M(q.answer) + '. Here is the shortcut. ' + q.steps.join(' '));
+    flash(ok ? 'flash-ok' : 'flash-bad');
+    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function chooseSeq(i) {
+    if (state.phase !== 'asking' || state.q.kind !== 'sequence') return;
+    const q = state.q, t = (performance.now() - state.qStart) / 1000, ok = i === q.correct;
+    state.phase = 'answered'; state.sumPrev += t; state.targetSumPrev += q.pace;
+
+    state.results.push({ kind: 'sequence', pace: q.pace, arch: q.arch, target: q.targetText, ok: ok, picked: i, ans: q.correct, time: t });
+    touchDay();
+    if (ok) stats.todayCount += 1;
+    stats.seqN += 1; if (ok) stats.seqOk += 1;
+    saveStats();
+
+    document.querySelectorAll('#option-row .opt').forEach(function (b, k) {
+      b.disabled = true;
+      if (k === q.correct) b.classList.add('opt-right');
+      else if (k === i) b.classList.add('opt-wrong');
+    });
+    $('display-q-timer').textContent = t.toFixed(1) + 's';
+    $('display-total-timer').textContent = state.sumPrev.toFixed(1) + 's';
+
+    const fb = $('feedback-panel');
+    fb.className = 'mt-5 rounded-xl p-4 sm:p-5 border ' + (ok ? 'fb-ok' : 'fb-bad');
+    $('feedback-headline').textContent = ok ? '✓ Correct · ' + t.toFixed(1) + 's' : '✗ Not quite · the answer is option ' + LETTERS[q.correct];
+    $('feedback-subtext').textContent = ok
+      ? (t <= 40 ? 'Elite pace across all elements. Under the 40s mark.' : t <= 58 ? 'Correct, slightly over target.' : 'Right answer, but slow. Isolate 1 element at a time.')
+      : 'You picked option ' + LETTERS[i] + '. Compare every sub-element against the highlighted answer.';
+    $('feedback-steps').innerHTML = '<div class="font-bold uppercase text-[11px] tracking-wider opacity-70">Multi-Element Breakdown</div>' +
+      q.steps.map(function (s, k) { return '<div class="flex gap-2"><span class="step-n">' + (k + 1) + '</span><span class="min-w-0">' + s + '</span></div>'; }).join('');
+    const last = state.idx + 1 >= TOTAL;
+    $('btn-next-question').textContent = last ? 'See Results ↵' : 'Next ↵';
+    fb.hidden = false;
+    if (!ok) speak('Not quite. The correct answer is option ' + LETTERS[q.correct] + '. ' + q.steps.join(' '));
+    flash(ok ? 'flash-ok' : 'flash-bad');
+    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    $('btn-next-question').focus({ preventScroll: true });
+  }
+
+  function chooseLatin(val) {
+    if (state.phase !== 'asking' || state.q.kind !== 'latin') return;
+    const q = state.q, t = (performance.now() - state.qStart) / 1000, ok = val === q.answer;
+    state.phase = 'answered'; state.sumPrev += t; state.targetSumPrev += q.pace;
+
+    state.results.push({ kind: 'latin', pace: q.pace, arch: q.arch, target: q.targetText, ok: ok, picked: val, ans: q.answer, time: t });
+    touchDay();
+    if (ok) stats.todayCount += 1;
+    stats.latN += 1; if (ok) stats.latOk += 1;
+    saveStats();
+
+    document.querySelectorAll('#latin-options .lat-btn').forEach(function (b) {
+      const v = parseInt(b.dataset.val, 10);
+      b.disabled = true;
+      if (v === q.answer) b.classList.add('opt-right');
+      else if (v === val) b.classList.add('opt-wrong');
+    });
+    // Reveal the answer in the target cell
+    const solvedCopy = q.puzzle.map(function (r) { return r.slice(); });
+    solvedCopy[q.target.r][q.target.c] = q.answer;
+    renderLatinGrid($('latin-grid'), solvedCopy, q.n, q.target, null, q.target);
+
+    $('display-q-timer').textContent = t.toFixed(1) + 's';
+    $('display-total-timer').textContent = state.sumPrev.toFixed(1) + 's';
+
+    const fb = $('feedback-panel');
+    fb.className = 'mt-5 rounded-xl p-4 sm:p-5 border ' + (ok ? 'fb-ok' : 'fb-bad');
+    $('feedback-headline').textContent = ok ? '✓ Correct · ' + t.toFixed(1) + 's' : '✗ Not quite · R' + (q.target.r + 1) + 'C' + (q.target.c + 1) + ' = ' + q.answer;
+    $('feedback-subtext').textContent = ok
+      ? (t <= 40 ? 'Sharp deduction. Under the 40s mark.' : 'Correct, slightly over the 40s target.')
+      : 'You selected ' + val + '. Follow the deduction chain below.';
+    $('feedback-steps').innerHTML = '<div class="font-bold uppercase text-[11px] tracking-wider opacity-70">Logical Deduction Chain</div>' +
+      q.steps.map(function (s, k) { return '<div class="flex gap-2"><span class="step-n">' + (k + 1) + '</span><span class="min-w-0">' + s + '</span></div>'; }).join('');
+    const last = state.idx + 1 >= TOTAL;
+    $('btn-next-question').textContent = last ? 'See Results ↵' : 'Next ↵';
+    fb.hidden = false;
+    if (!ok) speak('Not quite. The target cell is ' + q.answer + '. ' + q.steps.join(' '));
+    flash(ok ? 'flash-ok' : 'flash-bad');
+    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    $('btn-next-question').focus({ preventScroll: true });
+  }
+
+  function nextQuestion() {
+    stopVoice();
+    if (state.idx + 1 >= TOTAL) { finishSession(); return; }
+    state.idx += 1;
+    loadQuestion();
+  }
+
+  function finishSession() {
+    stopVoice();
+    if (state.tick) { clearInterval(state.tick); state.tick = null; }
+    if (!state.results.length) { goHome(); return; }
+    state.phase = 'done';
+    lockModes(false);
+
+    const R = state.results, n = R.length, ok = R.filter(function (r) { return r.ok; }).length, acc = Math.round(100 * ok / n);
+    const total = R.reduce(function (s, r) { return s + r.time; }, 0), avg = total / n, complete = n === TOTAL;
+    const avgTarget = R.reduce(function (s, r) { return s + r.pace; }, 0) / n;
+
+    if (complete && acc >= 80 && (stats.bestAvg[state.mode] === null || avg < stats.bestAvg[state.mode])) {
+      stats.bestAvg[state.mode] = avg;
+      saveStats();
+    }
+
+    const badge = $('summary-badge');
+    badge.textContent = complete ? 'Sprint Complete' : 'Session Ended';
+    badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 ' + (acc >= 80 ? 'sb-good' : acc >= 60 ? 'sb-mid' : 'sb-low');
+    $('stat-accuracy').textContent = acc + '%';
+    $('stat-fraction').textContent = ok + ' / ' + n + ' correct';
+    $('stat-avg-time').textContent = avg.toFixed(1) + 's';
+    const pace = $('stat-pace-label');
+    pace.textContent = avg <= avgTarget ? 'Under ' + Math.round(avgTarget) + 's target!' : avg <= avgTarget * 1.4 ? 'Close to target pace' : 'Over target. Drill shortcuts.';
+    pace.className = 'text-xs font-semibold mt-0.5 ' + (avg <= avgTarget ? 'pace-good' : avg <= avgTarget * 1.4 ? 'pace-mid' : 'pace-low');
+    $('stat-total-time').textContent = total.toFixed(1) + 's';
+    $('stat-mode-tag').textContent = MODES[state.mode].label;
+
+    const L = R.filter(function (r) { return r.kind === 'linear'; });
+    const Q = R.filter(function (r) { return r.kind === 'quad'; });
+    const S = R.filter(function (r) { return r.kind === 'sequence'; });
+    const T = R.filter(function (r) { return r.kind === 'latin'; });
+    const cnt = function (a) { return a.length ? a.filter(function (r) { return r.ok; }).length + '/' + a.length : '—'; };
+
+    if (state.mode === 'math') {
+      $('stat-split-label').textContent = 'Linear · Quad';
+      $('stat-split').textContent = cnt(L) + ' · ' + cnt(Q);
+      $('stat-split-sub').textContent = 'correct by type';
+    } else if (state.mode === 'sequence' || state.mode === 'latin') {
+      let best = 0, run = 0; R.forEach(function (r) { run = r.ok ? run + 1 : 0; if (run > best) best = run; });
+      $('stat-split-label').textContent = 'Best Run';
+      $('stat-split').textContent = best;
+      $('stat-split-sub').textContent = 'correct in a row';
+    } else {
+      $('stat-split-label').textContent = 'Math·Seq·Lat';
+      $('stat-split').textContent = cnt(L.concat(Q)) + ' · ' + cnt(S) + ' · ' + cnt(T);
+      $('stat-split-sub').textContent = 'correct by arena';
+    }
+
+    const by = {};
+    R.forEach(function (r) { const b = by[r.arch] || (by[r.arch] = { t: 0, n: 0, miss: 0 }); b.t += r.time; b.n += 1; if (!r.ok) b.miss += 1; });
+    const names = Object.keys(by);
+    const slowest = names.slice().sort(function (a, b) { return by[b].t / by[b].n - by[a].t / by[a].n; })[0];
+    const missed = names.filter(function (k) { return by[k].miss > 0; });
+    let insight = 'Slowest pattern: <b>' + slowest + '</b> at ' + (by[slowest].t / by[slowest].n).toFixed(1) + 's average.';
+    insight += missed.length ? ' Missed: <b>' + missed.join(', ') + '</b>. Review those in Lessons.' : ' Zero misses this round.';
+    $('summary-insight').innerHTML = insight;
+
+    $('review-list').innerHTML = R.map(function (r, i) {
+      const warn = Math.round(r.pace * 1.45);
+      const tc = r.time <= r.pace ? 'pace-good' : r.time <= warn ? 'pace-mid' : 'pace-low';
+      let detail;
+      if (r.kind === 'sequence') detail = r.ok ? 'Option ' + LETTERS[r.ans] + ' (correct)' : 'You picked ' + LETTERS[r.picked] + ', answer ' + LETTERS[r.ans];
+      else if (r.kind === 'latin') detail = r.ok ? r.target + ' = ' + r.ans : r.target + ': picked ' + r.picked + ', answer ' + r.ans;
+      else detail = r.ok ? r.target + ' = ' + M(r.ans) : r.target + ': you entered ' + M(r.user) + ', answer ' + M(r.ans);
+      return '<div class="py-2.5 flex items-center gap-3 border-b border-slate-100">' +
+        '<span class="w-7 shrink-0 font-mono text-xs font-bold text-slate-400">Q' + (i + 1) + '</span>' +
+        '<div class="min-w-0 flex-1"><div class="text-sm font-semibold text-slate-800 truncate">' + r.arch + '</div>' +
+        '<div class="text-xs text-slate-500 truncate">' + detail + '</div></div>' +
+        '<span class="shrink-0 font-mono text-sm font-bold ' + tc + '">' + r.time.toFixed(1) + 's</span>' +
+        '<span class="shrink-0 w-4 text-center font-bold ' + (r.ok ? 'pace-good' : 'pace-low') + '">' + (r.ok ? '✓' : '✗') + '</span></div>';
+    }).join('');
+
+    setScreen('summary');
+    window.scrollTo({ top: 0 });
+  }
+
+  /* =========================================================================
+     PART 5: GUIDED LESSONS ENGINE (Math + Figure Sequence + Latin Squares)
+     ========================================================================= */
+  const FRAMEWORKS = {
+    math: [
+      { n: 1, cls: 'bg-indigo-600 text-white', tcls: 'text-indigo-600', title: 'Scan for Cancellation', body: 'Look for two equations with identical terms and one flipped sign (+ vs −) to eliminate variables in a single mental step.' },
+      { n: 2, cls: 'bg-purple-600 text-white', tcls: 'text-purple-600', title: 'Exploit Symmetry', body: 'Spot rotating triples (sum ÷ 3), overlap differences, or clean ratios—and ignore decoy equations completely.' },
+      { n: 3, cls: 'bg-emerald-600 text-white', tcls: 'text-emerald-700', title: 'Vieta & Sign Flips', body: 'For quadratics, use root sum (−b/a), product (c/a), or equal-root discriminant (b² = 4ac) instead of the formula.' }
+    ],
+    sequence: [
+      { n: 1, cls: 'bg-indigo-600 text-white', tcls: 'text-indigo-600', title: 'Isolate & Count', body: 'Never read the whole frame at once. Track the easiest element (angle, dot, or side count) across 1 → 5 to cut 1–2 options fast.' },
+      { n: 2, cls: 'bg-purple-600 text-white', tcls: 'text-purple-600', title: 'Spot Periodicity', body: 'Check for elements that flip every step (period 2: hollow ↔ solid) vs. 3-step shading cycles or CW/CCW orbits.' },
+      { n: 3, cls: 'bg-emerald-600 text-white', tcls: 'text-emerald-700', title: 'Verify Tie-Breaker', body: 'Distractors are near-misses matching 3 of 4 rules. Once down to 2 options, compare only the single element where they differ.' }
+    ],
+    latin: [
+      { n: 1, cls: 'bg-indigo-600 text-white', tcls: 'text-indigo-600', title: 'Cross-Hatch Singles', body: 'Pick the digit that appears most often on the board and intersect its rows and columns to force its only legal slot.' },
+      { n: 2, cls: 'bg-purple-600 text-white', tcls: 'text-purple-600', title: 'Row + Col Intersection', body: 'List what is missing from the target row, then cross off any digit already sitting in the target column.' },
+      { n: 3, cls: 'bg-emerald-600 text-white', tcls: 'text-emerald-700', title: 'Chain & Pair Locks', body: 'If two cells in a row can only hold {2, 5}, no other cell in that row can be 2 or 5—unlocking the rest of the chain.' }
+    ]
+  };
+
+  const lessonState = {
+    cat: 'math',
+    mathIdx: 0, mathQuizQ: null, mathQuizAnswered: false,
+    archIdx: 0, demoDef: null, activeEl: null, quizQ: null, quizAnswered: false,
+    latIdx: 0, latDemoQ: null, latCross: null, latHl: null, latQuizQ: null, latQuizAnswered: false, latQuizCross: null
+  };
+
+  function renderLessonFramework() {
+    const items = FRAMEWORKS[lessonState.cat];
+    $('lesson-framework').innerHTML = items.map(function (it) {
+      return '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">' +
+        '<div class="flex items-center gap-2 mb-1"><span class="w-5 h-5 rounded-full ' + it.cls + ' text-xs font-extrabold flex items-center justify-center">' + it.n + '</span>' +
+        '<span class="text-xs font-extrabold uppercase tracking-wider ' + it.tcls + '">' + it.title + '</span></div>' +
+        '<p class="text-xs text-slate-600 leading-relaxed">' + it.body + '</p></div>';
+    }).join('');
+  }
+
+  /* Math Lessons */
+  const MATH_TAB_NAMES = [
+    '1. Sum + Diff', '2. Vertical Cancel', '3. Clean Ratio', '4. Overlap Diffs', '5. Rotating Triples',
+    '6. Monic Roots', '7. Fraction Disguise', '8. Equal Roots', '9. Vieta Sum/Prod', '10. Known Root'
+  ];
+  function renderMathLessonDemo() {
+    const q = ALL_MATH[lessonState.mathIdx]();
+    $('math-lesson-title').textContent = q.arch + (q.kind === 'linear' ? ' (4-Var Linear)' : ' (dMAT Quadratic)');
+    $('math-lesson-desc').textContent = q.meta.desc;
+    $('math-lesson-cue').textContent = '⚡ ' + q.meta.cue;
+    $('math-lesson-target').innerHTML = q.targetHtml;
+    $('math-lesson-ans-pill').textContent = 'Answer: ' + q.prefix + ' ' + M(q.answer);
+    $('math-lesson-problem').innerHTML = q.html;
+    $('math-lesson-steps').innerHTML = q.steps.map(function (s, i) {
+      return '<div class="flex gap-2.5 text-xs sm:text-sm text-slate-700"><span class="step-n">' + (i + 1) + '</span><span>' + s + '</span></div>';
+    }).join('');
+  }
+  function renderMathLessonQuiz() {
+    const q = ALL_MATH[lessonState.mathIdx]();
+    lessonState.mathQuizQ = q;
+    lessonState.mathQuizAnswered = false;
+    $('math-lesson-quiz-target').innerHTML = 'Target: ' + q.targetHtml;
+    $('math-lesson-quiz-problem').innerHTML = q.html;
+    $('math-lesson-prefix').textContent = q.prefix;
+    const inp = $('math-lesson-input');
+    inp.value = ''; inp.readOnly = false;
+    $('math-lesson-feedback').hidden = true;
+  }
+  function submitMathLessonQuiz() {
+    if (lessonState.mathQuizAnswered || !lessonState.mathQuizQ) return;
+    const inp = $('math-lesson-input');
+    const raw = inp.value.replace(/−/g, '-').trim();
+    if (!/^-?\d+$/.test(raw)) return;
+    lessonState.mathQuizAnswered = true;
+    inp.readOnly = true;
+    const user = parseInt(raw, 10), q = lessonState.mathQuizQ, ok = user === q.answer;
+    const fb = $('math-lesson-feedback');
+    fb.className = 'rounded-xl p-3.5 border text-xs sm:text-sm ' + (ok ? 'fb-ok' : 'fb-bad');
+    fb.innerHTML = '<div class="font-extrabold mb-1">' +
+      (ok ? '✓ Correct! ' + q.prefix + ' ' + M(q.answer) : '✗ Not quite — the answer is ' + M(q.answer) + '.') +
+      '</div><div class="space-y-1 opacity-90">' + q.steps.map(function (s) { return '<div>• ' + s + '</div>'; }).join('') + '</div>';
+    fb.hidden = false;
+  }
+
+  /* Sequence Lessons */
+  function applyLessonLayerHighlight() {
+    const row = $('lesson-figure-row'), active = lessonState.activeEl;
+    if (!active) {
+      row.classList.remove('fig-dimmed');
+      row.querySelectorAll('.el-layer').forEach(function (g) { g.classList.remove('el-active'); });
+      $('lesson-highlight-badge').textContent = 'Viewing: All Elements';
+    } else {
+      row.classList.add('fig-dimmed');
+      row.querySelectorAll('.el-layer').forEach(function (g) {
+        const match = (g.dataset.el === active) || (active === 'el-3' && g.dataset.el === 'el-4');
+        g.classList.toggle('el-active', match);
+      });
+      const elObj = lessonState.demoDef.elements.filter(function (e) { return e.id === active; })[0];
+      $('lesson-highlight-badge').textContent = 'Isolated: ' + (elObj ? elObj.title : active);
+    }
+    document.querySelectorAll('#lesson-elements-grid .el-card').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.dataset.el === active ? 'true' : 'false');
+    });
+  }
+  function renderLessonDemo() {
+    const def = ARCHS[lessonState.archIdx]();
+    lessonState.demoDef = def; lessonState.activeEl = null;
+    $('lesson-arch-title').textContent = def.arch;
+    $('lesson-arch-desc').textContent = def.overview;
+    $('lesson-figure-row').innerHTML = [0, 1, 2, 3, 4, 5].map(function (i) {
+      const isSixth = i === 5;
+      const cls = isSixth ? 'fig-cell solved-6 rounded-xl border-2 bg-emerald-50/70' : 'fig-cell rounded-xl border border-slate-200 bg-slate-50';
+      return '<div class="' + cls + '"><span class="num">' + (isSixth ? '6 ✓' : (i + 1)) + '</span>' + def.render(def.seq(i)) + '</div>';
+    }).join('');
+    $('lesson-elements-grid').innerHTML = def.elements.map(function (el) {
+      return '<button type="button" data-el="' + el.id + '" aria-pressed="false" class="el-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">' +
+        '<div class="flex items-center justify-between gap-2"><span class="text-xs font-extrabold text-indigo-600">' + el.title + '</span><span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500">Isolate</span></div>' +
+        '<div class="text-xs text-slate-700 font-medium leading-snug">' + el.rule + '</div>' +
+        '<div class="text-[11px] font-mono text-slate-500 bg-white/70 rounded px-2 py-1 border border-slate-100">' + el.progression + '</div>' +
+        '<div class="text-[11px] text-emerald-700 font-semibold leading-snug">⚡ ' + el.elimination + '</div></button>';
+    }).join('');
+    applyLessonLayerHighlight();
+  }
+  function renderLessonQuiz() {
+    const q = buildSeqQuestion(ARCHS[lessonState.archIdx]);
+    lessonState.quizQ = q; lessonState.quizAnswered = false;
+    $('lesson-quiz-row').innerHTML = q.shown.map(function (s, i) {
+      return '<div class="fig-cell rounded-xl border border-slate-200 bg-slate-50"><span class="num">' + (i + 1) + '</span>' + s + '</div>';
+    }).join('') + '<div class="fig-cell ask rounded-xl border-2 border-slate-300 text-indigo-600" aria-label="Sixth figure, unknown">?</div>';
+    $('lesson-option-row').innerHTML = q.options.map(function (o, i) {
+      return '<button type="button" data-qi="' + i + '" aria-label="Practice Option ' + LETTERS[i] + '" class="opt rounded-2xl border-2 border-slate-200 bg-white p-2 cursor-pointer" style="aspect-ratio:1/1"><span class="letter">' + LETTERS[i] + '</span>' + o.svg + '</button>';
+    }).join('');
+    $('lesson-quiz-feedback').hidden = true;
+  }
+  function chooseLessonOption(i) {
+    if (lessonState.quizAnswered || !lessonState.quizQ) return;
+    lessonState.quizAnswered = true;
+    const q = lessonState.quizQ, ok = i === q.correct;
+    document.querySelectorAll('#lesson-option-row .opt').forEach(function (b, k) {
+      b.disabled = true;
+      if (k === q.correct) b.classList.add('opt-right');
+      else if (k === i) b.classList.add('opt-wrong');
+    });
+    const fb = $('lesson-quiz-feedback');
+    fb.className = 'rounded-xl p-3.5 border text-xs sm:text-sm ' + (ok ? 'fb-ok' : 'fb-bad');
+    fb.innerHTML = '<div class="font-extrabold mb-1">' +
+      (ok ? '✓ Spot on! Option ' + LETTERS[q.correct] + ' satisfies every sub-element.' : '✗ Not quite — Option ' + LETTERS[q.correct] + ' is the exact match.') +
+      '</div><div class="space-y-1 opacity-90">' + q.steps.map(function (s) { return '<div>• ' + s + '</div>'; }).join('') + '</div>';
+    fb.hidden = false;
+  }
+
+  /* Latin Square Lessons */
+  const LATIN_ARCHS = [
+    { name: '1. 5×5 Hidden Single Chain', size: 5, pair: false, desc: 'Follow 2–3 cross-hatching deductions to unlock a cell whose own row and column each have multiple empties.' },
+    { name: '2. 5×5 Naked Pair / Intersection', size: 5, pair: true, desc: 'Use row/column candidate elimination and locked pairs to narrow down the target cell.' },
+    { name: '3. 6×6 Expert Multi-Chain', size: 6, pair: false, desc: 'Tackle 6×6 grids with 19+ empty cells by chaining hidden singles across intersecting bands.' }
+  ];
+  function renderLatinLessonDemo() {
+    const cfg = LATIN_ARCHS[lessonState.latIdx];
+    const q = buildLatinQuestion(cfg.size, cfg.pair);
+    lessonState.latDemoQ = q;
+    lessonState.latCross = q.target;
+    lessonState.latHl = null;
+    $('latin-lesson-title').textContent = cfg.name;
+    $('latin-lesson-desc').textContent = cfg.desc;
+    $('latin-lesson-ans-pill').textContent = 'Target R' + (q.target.r + 1) + 'C' + (q.target.c + 1) + ' = ' + q.answer;
+    renderLatinGrid($('latin-lesson-grid'), q.puzzle, q.n, q.target, lessonState.latCross, lessonState.latHl);
+    $('latin-lesson-steps').innerHTML = q.steps.map(function (s, i) {
+      const sc = q.stepCoords[i];
+      return '<button type="button" data-step="' + i + '" data-sr="' + sc.r + '" data-sc="' + sc.c + '" class="el-card w-full p-3 rounded-xl bg-slate-50 border border-slate-200 flex gap-2.5 items-start">' +
+        '<span class="step-n">' + (i + 1) + '</span><span class="text-xs text-slate-700 font-medium leading-snug">' + s + '</span></button>';
+    }).join('');
+  }
+  function renderLatinLessonQuiz() {
+    const cfg = LATIN_ARCHS[lessonState.latIdx];
+    const q = buildLatinQuestion(cfg.size, cfg.pair);
+    lessonState.latQuizQ = q;
+    lessonState.latQuizAnswered = false;
+    lessonState.latQuizCross = q.target;
+    renderLatinGrid($('latin-lesson-quiz-grid'), q.puzzle, q.n, q.target, lessonState.latQuizCross, null);
+    let btns = '';
+    for (let v = 1; v <= q.n; v++) {
+      btns += '<button type="button" data-lqval="' + v + '" class="lat-btn bg-white border-slate-200 text-slate-900">' + v + '</button>';
+    }
+    $('latin-lesson-quiz-opts').innerHTML = btns;
+    $('latin-lesson-feedback').hidden = true;
+  }
+  function chooseLatinLessonOption(val) {
+    if (lessonState.latQuizAnswered || !lessonState.latQuizQ) return;
+    lessonState.latQuizAnswered = true;
+    const q = lessonState.latQuizQ, ok = val === q.answer;
+    document.querySelectorAll('#latin-lesson-quiz-opts .lat-btn').forEach(function (b) {
+      const v = parseInt(b.dataset.lqval, 10);
+      b.disabled = true;
+      if (v === q.answer) b.classList.add('opt-right');
+      else if (v === val) b.classList.add('opt-wrong');
+    });
+    const solvedCopy = q.puzzle.map(function (r) { return r.slice(); });
+    solvedCopy[q.target.r][q.target.c] = q.answer;
+    renderLatinGrid($('latin-lesson-quiz-grid'), solvedCopy, q.n, q.target, null, q.target);
+    const fb = $('latin-lesson-feedback');
+    fb.className = 'rounded-xl p-3.5 border text-xs sm:text-sm ' + (ok ? 'fb-ok' : 'fb-bad');
+    fb.innerHTML = '<div class="font-extrabold mb-1">' +
+      (ok ? '✓ Spot on! R' + (q.target.r + 1) + 'C' + (q.target.c + 1) + ' = ' + q.answer : '✗ Not quite — R' + (q.target.r + 1) + 'C' + (q.target.c + 1) + ' = ' + q.answer) +
+      '</div><div class="space-y-1 opacity-90">' + q.steps.map(function (s) { return '<div>• ' + s + '</div>'; }).join('') + '</div>';
+    fb.hidden = false;
+  }
+
+  function switchLessonCategory(cat) {
+    lessonState.cat = cat;
+    document.querySelectorAll('.lesson-cat-tab').forEach(function (b) {
+      b.setAttribute('aria-selected', b.dataset.cat === cat ? 'true' : 'false');
+    });
+    $('lesson-panel-math').hidden = cat !== 'math';
+    $('lesson-panel-sequence').hidden = cat !== 'sequence';
+    $('lesson-panel-latin').hidden = cat !== 'latin';
+    renderLessonFramework();
+
+    if (cat === 'math') {
+      $('lesson-cat-heading').textContent = 'Mental Math Shortcuts (Zero Scratch Paper)';
+      $('lessons-cta-title').textContent = 'Ready to drill 4-variable systems & quadratics?';
+      $('lessons-cta-sub').textContent = '20 randomized math problems · 40s target pace per question.';
+      $('btn-lessons-start-sprint').textContent = 'Start 20-Math Sprint ↵';
+      $('math-lesson-tabs').innerHTML = MATH_TAB_NAMES.map(function (label, idx) {
+        return '<button type="button" role="tab" data-math="' + idx + '" aria-selected="' + (idx === lessonState.mathIdx ? 'true' : 'false') + '" class="lesson-tab px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">' + label + '</button>';
+      }).join('');
+      renderMathLessonDemo();
+      renderMathLessonQuiz();
+    } else if (cat === 'sequence') {
+      $('lesson-cat-heading').textContent = 'How to Solve 4–5 Element Sequences';
+      $('lessons-cta-title').textContent = 'Ready to test your speed & elimination instincts?';
+      $('lessons-cta-sub').textContent = '20 randomized multi-element sequences · 40s target pace per question.';
+      $('btn-lessons-start-sprint').textContent = 'Start 20-Sequence Sprint ↵';
+      const tabNames = ['1. Quadrant Matrix', '2. Orbit + Dual Clock', '3. 2×2 Grid Tracker', '4. Concentric Rig', '5. Conveyor Belt'];
+      $('lesson-tabs').innerHTML = tabNames.map(function (label, idx) {
+        return '<button type="button" role="tab" data-arch="' + idx + '" aria-selected="' + (idx === lessonState.archIdx ? 'true' : 'false') + '" class="lesson-tab px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">' + label + '</button>';
+      }).join('');
+      renderLessonDemo();
+      renderLessonQuiz();
+    } else {
+      $('lesson-cat-heading').textContent = 'Difficult Latin Square Deduction';
+      $('lessons-cta-title').textContent = 'Ready to crack 5×5 & 6×6 logic grids under pressure?';
+      $('lessons-cta-sub').textContent = '20 unique-solution Latin squares · 40s target pace per question.';
+      $('btn-lessons-start-sprint').textContent = 'Start 20-Latin Sprint ↵';
+      $('latin-lesson-tabs').innerHTML = LATIN_ARCHS.map(function (a, idx) {
+        return '<button type="button" role="tab" data-lat="' + idx + '" aria-selected="' + (idx === lessonState.latIdx ? 'true' : 'false') + '" class="lesson-tab px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">' + a.name + '</button>';
+      }).join('');
+      renderLatinLessonDemo();
+      renderLatinLessonQuiz();
+    }
+  }
+
+  function openLessons(cat) {
+    stopVoice();
+    if (state.tick) { clearInterval(state.tick); state.tick = null; }
+    state.phase = 'lessons';
+    lockModes(false);
+    const targetCat = cat || (state.mode === 'sequence' ? 'sequence' : state.mode === 'latin' ? 'latin' : 'math');
+    switchLessonCategory(targetCat);
+    setScreen('lessons');
+    window.scrollTo({ top: 0 });
+  }
+
+  /* =========================================================================
+     PART 6: EVENT WIRING
+     ========================================================================= */
+  document.querySelectorAll('.mode-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (state.phase === 'asking' || state.phase === 'answered') return;
+      applyMode(btn.dataset.mode);
+      if (state.phase === 'lessons' || state.phase === 'done') { setScreen('start'); state.phase = 'idle'; }
+    });
+  });
+
+  $('btn-start-session').addEventListener('click', startSession);
+  $('btn-restart-sprint').addEventListener('click', startSession);
+  $('btn-lessons-start-sprint').addEventListener('click', function () {
+    applyMode(lessonState.cat);
+    startSession();
+  });
+  $('btn-open-lessons').addEventListener('click', function () { openLessons(); });
+  $('btn-header-lessons').addEventListener('click', function () { openLessons(lessonState.cat); });
+  $('btn-lessons-home').addEventListener('click', goHome);
+  $('btn-logo-home').addEventListener('click', goHome);
+  $('btn-home').addEventListener('click', goHome);
+  $('btn-next-question').addEventListener('click', nextQuestion);
+  $('btn-abort-sprint').addEventListener('click', finishSession);
+
+  $('voice-select').addEventListener('change', function (e) {
+    chosen = voices.filter(function (v) { return v.name === e.target.value; })[0] || chosen;
+    try { localStorage.setItem(VNAME, e.target.value); } catch (er) {}
+    speak('Hi, this is how I sound.');
+  });
+  $('btn-voice').addEventListener('click', function () {
+    voiceOn = !voiceOn;
+    try { localStorage.setItem(VKEY, voiceOn ? 'on' : 'off'); } catch (e) {}
+    if (!voiceOn) stopVoice();
+    renderVoiceBtn();
+    if (state.phase === 'asking' && state.q && (state.q.kind === 'linear' || state.q.kind === 'quad')) input.focus({ preventScroll: true });
+  });
+
+  $('answer-form').addEventListener('submit', function (e) { e.preventDefault(); submitMath(); });
+  input.addEventListener('input', function () {
+    let v = input.value.replace(/−/g, '-').replace(/[^0-9-]/g, '');
+    v = v.replace(/(?!^)-/g, '');
+    input.value = v.slice(0, 7);
+  });
+  document.querySelectorAll('.keypad-btn').forEach(function (b) {
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () {
+      if (state.phase !== 'asking' || !state.q || (state.q.kind !== 'linear' && state.q.kind !== 'quad')) return;
+      const k = b.dataset.key;
+      if (k === 'BACK') input.value = input.value.slice(0, -1);
+      else if (k === 'SIGN') input.value = input.value.charAt(0) === '-' ? input.value.slice(1) : '-' + input.value;
+      else if (input.value.length < 7) input.value += k;
+    });
+  });
+
+  $('option-row').addEventListener('click', function (e) {
+    const b = e.target.closest('.opt'); if (b) chooseSeq(parseInt(b.dataset.i, 10));
+  });
+  $('latin-options').addEventListener('click', function (e) {
+    const b = e.target.closest('.lat-btn'); if (b) chooseLatin(parseInt(b.dataset.val, 10));
+  });
+  $('latin-grid').addEventListener('click', function (e) {
+    const cell = e.target.closest('.lat-cell');
+    if (!cell || state.phase !== 'asking' || !state.q || state.q.kind !== 'latin') return;
+    state.latCross = { r: parseInt(cell.dataset.r, 10), c: parseInt(cell.dataset.c, 10) };
+    renderLatinGrid($('latin-grid'), state.q.puzzle, state.q.n, state.q.target, state.latCross, null);
+  });
+
+  /* Lesson wiring */
+  $('lesson-cat-tabs').addEventListener('click', function (e) {
+    const tab = e.target.closest('[data-cat]'); if (tab) switchLessonCategory(tab.dataset.cat);
+  });
+  $('math-lesson-tabs').addEventListener('click', function (e) {
+    const tab = e.target.closest('[data-math]');
+    if (!tab) return;
+    lessonState.mathIdx = parseInt(tab.dataset.math, 10);
+    switchLessonCategory('math');
+  });
+  $('btn-math-lesson-new').addEventListener('click', renderMathLessonDemo);
+  $('btn-math-lesson-quiz').addEventListener('click', renderMathLessonQuiz);
+  $('math-lesson-form').addEventListener('submit', function (e) { e.preventDefault(); submitMathLessonQuiz(); });
+  $('math-lesson-input').addEventListener('input', function () {
+    let v = this.value.replace(/−/g, '-').replace(/[^0-9-]/g, '');
+    this.value = v.replace(/(?!^)-/g, '').slice(0, 7);
+  });
+
+  $('lesson-tabs').addEventListener('click', function (e) {
+    const tab = e.target.closest('[data-arch]');
+    if (!tab) return;
+    lessonState.archIdx = parseInt(tab.dataset.arch, 10);
+    switchLessonCategory('sequence');
+  });
+  $('btn-lesson-new-example').addEventListener('click', renderLessonDemo);
+  $('btn-lesson-toggle-all').addEventListener('click', function () { lessonState.activeEl = null; applyLessonLayerHighlight(); });
+  $('lesson-elements-grid').addEventListener('click', function (e) {
+    const card = e.target.closest('.el-card'); if (!card) return;
+    const id = card.dataset.el;
+    lessonState.activeEl = (lessonState.activeEl === id) ? null : id;
+    applyLessonLayerHighlight();
+  });
+  $('btn-lesson-new-quiz').addEventListener('click', renderLessonQuiz);
+  $('lesson-option-row').addEventListener('click', function (e) {
+    const b = e.target.closest('.opt'); if (b) chooseLessonOption(parseInt(b.dataset.qi, 10));
+  });
+
+  $('latin-lesson-tabs').addEventListener('click', function (e) {
+    const tab = e.target.closest('[data-lat]');
+    if (!tab) return;
+    lessonState.latIdx = parseInt(tab.dataset.lat, 10);
+    switchLessonCategory('latin');
+  });
+  $('btn-latin-lesson-new').addEventListener('click', renderLatinLessonDemo);
+  $('btn-latin-lesson-quiz').addEventListener('click', renderLatinLessonQuiz);
+  $('latin-lesson-grid').addEventListener('click', function (e) {
+    const cell = e.target.closest('.lat-cell');
+    if (!cell || !lessonState.latDemoQ) return;
+    lessonState.latCross = { r: parseInt(cell.dataset.r, 10), c: parseInt(cell.dataset.c, 10) };
+    renderLatinGrid($('latin-lesson-grid'), lessonState.latDemoQ.puzzle, lessonState.latDemoQ.n, lessonState.latDemoQ.target, lessonState.latCross, lessonState.latHl);
+  });
+  $('latin-lesson-steps').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-sr]');
+    if (!btn || !lessonState.latDemoQ) return;
+    const r = parseInt(btn.dataset.sr, 10), c = parseInt(btn.dataset.sc, 10);
+    lessonState.latHl = { r: r, c: c }; lessonState.latCross = { r: r, c: c };
+    renderLatinGrid($('latin-lesson-grid'), lessonState.latDemoQ.puzzle, lessonState.latDemoQ.n, lessonState.latDemoQ.target, lessonState.latCross, lessonState.latHl);
+  });
+  $('latin-lesson-quiz-grid').addEventListener('click', function (e) {
+    const cell = e.target.closest('.lat-cell');
+    if (!cell || !lessonState.latQuizQ || lessonState.latQuizAnswered) return;
+    lessonState.latQuizCross = { r: parseInt(cell.dataset.r, 10), c: parseInt(cell.dataset.c, 10) };
+    renderLatinGrid($('latin-lesson-quiz-grid'), lessonState.latQuizQ.puzzle, lessonState.latQuizQ.n, lessonState.latQuizQ.target, lessonState.latQuizCross, null);
+  });
+  $('latin-lesson-quiz-opts').addEventListener('click', function (e) {
+    const b = e.target.closest('.lat-btn'); if (b) chooseLatinLessonOption(parseInt(b.dataset.lqval, 10));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    const tag = e.target && e.target.tagName;
+    if (tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (e.key === 'Enter') {
+      if (tag === 'INPUT') return;
+      if (state.phase === 'answered') { e.preventDefault(); nextQuestion(); }
+      else if (!$('screen-start').hidden || !$('screen-summary').hidden) {
+        if (tag === 'BUTTON' || tag === 'A') return;
+        e.preventDefault(); startSession();
+      }
+      return;
+    }
+    if (tag === 'INPUT') return;
+    if (state.phase === 'asking' && !$('screen-drill').hidden && state.q) {
+      if (state.q.kind === 'sequence') {
+        const k = e.key.toLowerCase(), idx = '1234'.indexOf(k) >= 0 && k.length === 1 ? parseInt(k, 10) - 1 : 'abcd'.indexOf(k);
+        if (idx >= 0 && idx < 4 && k.length === 1) { e.preventDefault(); chooseSeq(idx); }
+      } else if (state.q.kind === 'latin') {
+        const num = parseInt(e.key, 10);
+        if (num >= 1 && num <= state.q.n && e.key.length === 1) { e.preventDefault(); chooseLatin(num); }
+      }
+    } else if (!$('screen-lessons').hidden) {
+      if (lessonState.cat === 'sequence' && !lessonState.quizAnswered) {
+        const k = e.key.toLowerCase(), idx = '1234'.indexOf(k) >= 0 && k.length === 1 ? parseInt(k, 10) - 1 : 'abcd'.indexOf(k);
+        if (idx >= 0 && idx < 4 && k.length === 1) { e.preventDefault(); chooseLessonOption(idx); }
+      } else if (lessonState.cat === 'latin' && !lessonState.latQuizAnswered && lessonState.latQuizQ) {
+        const num = parseInt(e.key, 10);
+        if (num >= 1 && num <= lessonState.latQuizQ.n && e.key.length === 1) { e.preventDefault(); chooseLatinLessonOption(num); }
+      }
+    }
+  });
+
+  applyMode('mixed');
+})();
+</script>
+</body>
+</html>
